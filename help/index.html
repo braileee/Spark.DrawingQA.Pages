@@ -67,7 +67,7 @@ footer a{margin:0 4px}
 <li><a href="#install">2. Installation</a></li>
 <li><a href="#quick">3. Getting started</a></li>
 <li><a href="#files">4. Drawings</a></li>
-<li><a href="#report">5. Check &amp; Fix</a></li>
+<li><a href="#report">5. Report</a></li>
 <li><a href="#layers">6. Layers</a></li>
 <li><a href="#attributes">7. Attributes</a></li>
 <li><a href="#copy">8. Copy</a></li>
@@ -93,7 +93,7 @@ footer a{margin:0 4px}
 <li>See all block references with their real names, places and attributes; fill in, rename, move.</li>
 <li>Copy blocks to the same place in other drawings or layouts, and update the attributes or layers of other drawings from one drawing.</li>
 </ul>
-<div class="tip"><b>Nothing is written while you work.</b> Everything you type and everything a rule wants is collected first. <b>Preview</b> shows each change with the old and the new value; only the ticked ones are written.</div>
+<div class="tip"><b>Nothing is written while you work.</b> Everything you type and everything a rule wants is collected first. <b>Preview</b> shows each change with the old and the new value; you apply all of them or only the ones you select.</div>
 <p>Everything works for 30 days after the first start; after that you need a <a href="#subscription">subscription</a>. Your drawings are never sent anywhere.</p>
 <h2 id="install">2. Installation</h2>
 <ol>
@@ -104,18 +104,19 @@ footer a{margin:0 4px}
 <p>To remove it, close AutoCAD and uninstall <b>Spark Drawing QA</b> in the settings of Windows (<em>Apps &gt; Installed apps</em>), or delete the folder of the bundle. Your rule sets, settings and logs stay (see <a href="#log">Log</a>). Uninstalling does not cancel your <a href="#subscription">subscription</a>.</p>
 <h2 id="quick">3. Getting started</h2>
 <ol>
-<li>Open a drawing and start <b>Drawing QA</b>. For more drawings choose <b>Files</b> at the top left and add drawings or a folder. The tabs show the ticked drawings.</li>
+<li>Open a drawing and start <b>Drawing QA</b>. For more drawings choose <b>Files</b> at the top left and add drawings or a folder. The tabs show the drawings that are selected in the list: click one, or select several with Ctrl or Shift.</li>
 <li>Choose the tab <b>Rule Sets</b>. Click the <b>Import</b> icon to take the rule set of a colleague, or make one: <b>Take layers from a drawing...</b> fills the layer standard from a drawing that is right.</li>
-<li>Go to the tab <b>Check &amp; Fix</b> and choose the rule set: <b>Rule set for all</b>, or another one for each drawing in the table.</li>
-<li>The list below shows the errors. Click <b>Correct all</b>, or tick the errors to correct.</li>
+<li>Go to the tab <b>Report</b> and choose the rule set: <b>Rule set for all</b>, or another one for each drawing in the table.</li>
+<li>The list below shows the errors. Click <b>Correct all</b>, or select the errors to correct and click <b>Correct selected</b>.</li>
 <li>Change what you like on the tab <b>Edit</b>, which has <b>Layers</b>, <b>Attributes</b> and <b>Copy</b>: click a cell and type. Changed cells have another color; the tooltip shows the value before.</li>
-<li>Click <b>Preview</b>, read the list, take away the ticks you do not want, and click <b>Apply</b>.</li>
+<li>Click <b>Preview</b>, read the list and click <b>Apply all</b>. To write only some of the changes, select them and click <b>Apply selected</b>; the others stay in the preview.</li>
 </ol>
 <h3>Tables and tabs</h3>
 <ul>
-<li>The small buttons at the top right hide parts of the window and show them again: the drawings at the left, and on <b>Check &amp; Fix</b> the table of drawings and the list of errors. The other parts get the room.</li>
+<li>Click a row to select it. Ctrl and a click adds a row or takes it out, Shift and a click selects all rows up to this one, Ctrl+A selects all. What you do in one of the selected rows is done in all of them. This is the same in every table and in the list of drawings.</li>
+<li>Small buttons hide parts of the window and show them again: the one at the top right of the list of drawings hides the list, and on <b>Report</b> there is one for the table of drawings (top right) and one for the list of errors (at the right above the list). The other parts get the room.</li>
 <li>Click the heading of a column to sort by it: up, down, and back to the usual order.</li>
-<li>Click the funnel in a heading to filter, as in Excel: tick the values to show, or search for them. A filled funnel means that the column is filtered. Rows that are hidden are not changed by <b>Correct all</b> or by a tick for all.</li>
+<li>Click the funnel in a heading to filter, as in Excel: tick the values to show, or search for them. A filled funnel means that the column is filtered. Rows that are hidden are not changed by <b>Correct all</b>, and Ctrl+A does not select them.</li>
 <li>Drag a heading to put the column at another place. Drag a tab to change the order of the tabs. Both orders are kept.</li>
 <li><b>Preview</b> and <b>Discard</b> at the top right belong to all tabs: <b>Discard</b> forgets every change that is not applied yet.</li>
 </ul>
@@ -123,33 +124,37 @@ footer a{margin:0 4px}
 <table>
 <tr><th>Choice</th><th>What the tables show</th></tr>
 <tr><td>Current drawing</td><td>The drawing that is active in AutoCAD. When you go to another drawing, the tables follow.</td></tr>
-<tr><td>Files</td><td>All ticked drawings of the list. Add drawings, a folder, or all open drawings; you can also drop files on the list.</td></tr>
+<tr><td>Files</td><td>All selected drawings of the list. Add drawings, a folder, or all open drawings; you can also drop files on the list.</td></tr>
 </table>
 <p>Drawings do not have to be open. Marks in the list show which drawing is open in AutoCAD, which one cannot be changed (read-only, or open at a colleague) and how many changes wait for it.</p>
 <p><b>Read again</b> reads the drawings once more, for example after you drew something. Changes that are not applied yet stay.</p>
-<p>Each drawing can have its own rule set, for example the one of its project: choose it on the tab <b>Check &amp; Fix</b>. The list shows the rule set and the number of errors of each drawing; <b>OK</b> means there are none.</p>
-<h2 id="report">5. Check &amp; Fix</h2>
-<p><b>Rule set for all</b> gives all ticked drawings the same rule set. In the table each drawing can have another one.</p>
+<p>When you rename a file in Windows Explorer, the list shows the new name after a moment, with the rule set and the changes that wait for the drawing. A file that was deleted or moved away is marked; it comes back when the file is there again.</p>
+<p>Each drawing can have its own rule set, for example the one of its project: choose it on the tab <b>Report</b>. The list shows the rule set and the number of errors of each drawing; <b>OK</b> means there are none.</p>
+<h2 id="report">5. Report</h2>
+<p><b>Rule set for all</b> gives all selected drawings the same rule set. In the table each drawing can have another one.</p>
 <p>The table shows for each drawing how many errors there are in its file name, layers, blocks and attributes, and how many layers are not used. Click a number to see only these. A line (<b>&ndash;</b>) means that the rule set has no rules for it.</p>
 <p>The list below shows the errors in parts: <b>File names</b>, <b>Layers</b>, <b>Blocks</b>, <b>Attributes</b> and <b>Not used</b>; <b>All</b> shows everything. For each error you see the object, what is wrong, how it is and how it must be, and which rule says so.</p>
 <ul>
-<li><b>Correct all</b> or <b>Correct ticked</b> takes what the rules want. The changes then wait in the preview.</li>
+<li><b>Correct all</b>, or <b>Correct selected</b> for the lines you selected, takes what the rules want. The changes then wait in the preview.</li>
+<li><b>Delete all unused</b> deletes the layers with nothing on them, <b>Delete selected</b> or <b>Delete</b> in a line only some of them. AutoCAD checks each layer again before it goes: a layer that a style or another program still needs stays, and the Log tab says so.</li>
 <li><b>Edit</b> helps with a name that no rule can correct: choose the parts from drop-down lists, for example the discipline and the floor. The values of the lists can be added and deleted there too.</li>
 <li>Several names at once: select the lines with Ctrl or Shift and click <b>Edit</b> in one of them. A table opens with the <b>Old</b> names and the <b>New</b> ones. Choose a name of the standard in the list, or type a new one. The same layer in several drawings is one line. Lines without a new name stay as they are.</li>
-<li>A click on one of the selected tick boxes, or the space bar, ticks all selected lines. <b>Edit ticked</b> opens the same table for them.</li>
+<li>Select several layers in this table with Ctrl or Shift to give all of them the same name: what you choose or type in one line goes into all. They become one layer.</li>
+<li>The <b>+</b> at the right of a layer makes a new layer with all its settings. It is created in the drawings when you apply the preview. The button next to it adds a layer to the layer standard of the rule set: then it is no error any more. This is saved at once, also when you close the table with <b>Cancel</b>. With several lines selected both buttons work for all of them.</li>
+<li>A drawing that is open in AutoCAD, or open at a colleague, cannot get a new file name. The report says so; close the drawing first. Drawing QA looks again each time, you do not have to read the drawing again.</li>
 <li>What is corrected but not applied yet stays in the list with a mark.</li>
-<li><b>Save report...</b> makes a web page for printing or a table for Excel (CSV).</li>
+<li><b>Save report...</b> saves an Excel workbook (xlsx) with the errors and the drawings. You can also choose the older Excel format (xls), a web page for printing (HTML) or a plain table (CSV).</li>
 </ul>
 <p>The report is always up to date: it follows every change in the drawings, in the tables and in the rule sets.</p>
 <h2 id="layers">6. Layers</h2>
 <p>Open the tab <b>Edit</b> and choose <b>Layers</b>.</p>
 <h3>Model space</h3>
-<p>One table with the layers of all ticked drawings and all their properties. <b>Same layers in one row</b> puts layers with the same name together: a change then goes to all these drawings. Where the drawings differ the cell says <b>*Varies*</b>.</p>
+<p>One table with the layers of all selected drawings and all their properties. <b>Same layers in one row</b> puts layers with the same name together: a change then goes to all these drawings. Where the drawings differ the cell says <b>*Varies*</b>.</p>
 <ul>
 <li><b>Used</b> says if there is an object on the layer, in the drawing or in its blocks. A rule set can turn this off.</li>
-<li><b>Rules</b> runs the rules for layers of the rule sets that the ticked drawings have. Take away the tick of a rule to leave it out.</li>
+<li><b>Rules</b> runs the rules for layers of the rule sets that the selected drawings have. Take away the tick of a rule to leave it out.</li>
 <li>Select several rows and change one cell: all selected rows get the value.</li>
-<li>Give a layer the name of another layer to merge them. The preview marks this line and does not tick it: tick it to move the objects to the other layer and delete this one.</li>
+<li>Give a layer the name of another layer to merge them. The preview marks this line and <b>Apply all</b> leaves it out: select it and click <b>Apply selected</b> to move the objects to the other layer and delete this one.</li>
 <li>The layers <b>0</b> and <b>Defpoints</b> and layers of external references cannot be renamed.</li>
 <li>You can freeze the current layer of a drawing too. AutoCAD does not allow that directly, so another layer becomes current first; when no other layer is thawed, a new one is made. The preview says so.</li>
 <li>The plot style can only be set in drawings with named plot styles (STB).</li>
@@ -159,7 +164,7 @@ footer a{margin:0 4px}
 <p>The picture on the right shows the viewport with your changes, before they are applied. The button <b>Hide preview</b> gives the table more room, <b>Show preview</b> brings the picture back. Turn the wheel to zoom, drag to move, double-click to see everything, and click a line to find its layer in the table.</p>
 <h2 id="attributes">7. Attributes</h2>
 <p>Open the tab <b>Edit</b> and choose <b>Attributes</b>.</p>
-<p>All attributes of all ticked drawings in one table. When the attribute belongs to a block, the column <b>Block</b> shows the real name of the block (also of dynamic blocks); the others say <b>Without a block</b>.</p>
+<p>All attributes of all selected drawings in one table. When the attribute belongs to a block, the column <b>Block</b> shows the real name of the block (also of dynamic blocks); the others say <b>Without a block</b>.</p>
 <table>
 <tr><th>Column</th><th>A new value</th></tr>
 <tr><td>Block</td><td>renames the block in the drawing, for all its references</td></tr>
@@ -170,7 +175,7 @@ footer a{margin:0 4px}
 </table>
 <ul>
 <li>The list above the table shows all attributes, those without a block, or those of one block. <b>Blocks without attributes</b> lists the blocks that have none, so that you can rename and move them too.</li>
-<li><b>Same attributes in one row</b> puts the same attribute of the same block together. A new value then goes to all of them, in all ticked drawings.</li>
+<li><b>Same attributes in one row</b> puts the same attribute of the same block together. A new value then goes to all of them, in all selected drawings.</li>
 <li><b>Rules</b> runs the attribute rules of the rule sets.</li>
 <li>An attribute with several lines shows <code>\P</code> for each line break and the codes of its format (bold, color). Leave them where they are, or the format is lost.</li>
 <li>AutoCAD shows the name of an attribute without a block in the drawing, not its value.</li>
@@ -179,8 +184,8 @@ footer a{margin:0 4px}
 <p><b>Copy</b> on the tab <b>Edit</b> takes things from one drawing into others. Choose at the top what: <b>Blocks</b>, <b>Attribute values</b> or <b>Layer settings</b>. Nothing is written before you apply it in the preview.</p>
 <h3>Blocks</h3>
 <ol>
-<li>Choose the drawing and the space (Model or a layout) to copy from, and tick the blocks.</li>
-<li>Tick the drawings and spaces to copy to.</li>
+<li>Choose the drawing and the space (Model or a layout) to copy from, and select the blocks.</li>
+<li>Select the spaces of the drawings to copy to. Ctrl and Shift select several.</li>
 <li>Click <b>Add to the changes</b>. The copies are in the preview like every other change.</li>
 </ol>
 <p>The copies have the same coordinates, size, rotation, layer and attributes. When the same block is already at the same place, the copy is left out. When the target has another block with the same name, you choose whether its own look stays or is replaced. Replacing changes all references of this block in the target; it is not possible for dynamic and annotative blocks and for blocks with a base point other than 0,0,0.</p>
@@ -188,14 +193,14 @@ footer a{margin:0 4px}
 <p>Updates the attributes of other drawings with the values of one drawing, for example the title block.</p>
 <ol>
 <li>Choose the drawing with the right values. To see only one block, choose it in the second list.</li>
-<li>Tick the values to take over, or all of them with the box in the header.</li>
-<li>Tick the drawings to update. Each one shows how many values change.</li>
+<li>Select the values to take over, or all of them with Ctrl+A.</li>
+<li>Select the drawings to update. Each one shows how many values change.</li>
 <li>Click <b>Add to the changes</b>.</li>
 </ol>
-<p>Blocks and attributes are found by their names. When the source has several values for the same attribute, such as a scale for each layout, each block gets the value of the block at the same place; if there is none, the value from the layout with the same name; if there is none, the only value of the drawing. When it is still not clear, the attribute stays as it is and counts as <b>left out</b>: tick only one of the values to give it to all blocks.</p>
+<p>Blocks and attributes are found by their names. When the source has several values for the same attribute, such as a scale for each layout, each block gets the value of the block at the same place; if there is none, the value from the layout with the same name; if there is none, the only value of the drawing. When it is still not clear, the attribute stays as it is and counts as <b>left out</b>: select only one of the values to give it to all blocks.</p>
 <h3>Layer settings</h3>
-<p>Updates the layers of other drawings that have the same names. Tick the layers, choose at the bottom which settings to take over (color, linetype, lineweight and others), and tick the drawings. Layers that a drawing does not have are not added, and the settings of single viewports stay.</p>
-<p>Shorter: tick rows in Layers or Attributes and click <b>Update other drawings</b> (the arrow next to <b>Rules</b>). Copy opens with these rows ticked.</p>
+<p>Updates the layers of other drawings that have the same names. Select the layers, choose at the bottom which settings to take over (color, linetype, lineweight and others), and select the drawings. Layers that a drawing does not have are not added, and the settings of single viewports stay.</p>
+<p>Shorter: select rows in Layers or Attributes and click <b>Update other drawings</b> (the arrow next to <b>Rules</b>). Copy opens with these rows selected.</p>
 <h2 id="rulesets">9. Rule sets</h2>
 <p>A rule set has a name and many rules. Make one for each project or client; add, rename, copy and delete them at the left of the tab <b>Rule Sets</b>.</p>
 <table>
@@ -271,12 +276,14 @@ footer a{margin:0 4px}
 <tr><td>Lock</td><td>It cannot be written. The note says why.</td></tr>
 </table>
 <ul>
+<li><b>Apply all</b> writes every change that can be written. Two layers that would become one are left out until you select them. With a filter or a search the button is called <b>Apply shown</b> and writes only what the list shows.</li>
+<li><b>Apply selected</b> writes only the lines you selected. The others stay in the preview.</li>
 <li><b>Open drawings</b>: all changes are one step; one <b>Undo</b> in AutoCAD takes them back. The drawing is not saved, unless you choose <b>Save open drawings after the change</b>.</li>
 <li><b>Closed drawings</b>: the file is saved in the version it had. With <b>Keep a backup</b> the file as it was stays next to it as .bak.</li>
 <li>When a value in the drawing is no longer the one in the preview, this change is not written and the log says so.</li>
 </ul>
 <h2 id="log">14. Log</h2>
-<p>The tab <b>Log</b> shows what was read, which rules ran, every value that was written with the old and the new one, and everything that failed. The same is in a file in <code>%LocalAppData%\Spark\Logs</code> (<code>DrawingQA_*.log</code>). It stays on your computer.</p>
+<p>The tab <b>Log</b> shows, with the newest line at the top, what was read, which rules ran, every value that was written with the old and the new one, and everything that failed. The same is in a file in <code>%LocalAppData%\Spark\Logs</code> (<code>DrawingQA_*.log</code>). It stays on your computer.</p>
 <p>Rule sets and settings are in <code>%AppData%\Spark\DrawingQA</code>.</p>
 <h2 id="subscription">15. Subscription</h2>
 <p>Spark Drawing QA is a subscription, monthly or yearly, sold on its page in the Autodesk store (Autodesk Design and Make Marketplace) and paid with PayPal. The prices are shown there. Both plans have the same functions, and the subscription renews until you cancel it. The store offers a 30-day trial, which ends by itself and does not become a paid subscription.</p>
