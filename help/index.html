@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spark Drawing QA for AutoCAD and Civil 3D - Help</title>
+<style>
+:root { --accent:#1f6feb; --accent-soft:#e8f0fe; --text:#1f2933; --muted:#5f6c7b; --border:#d6dde6; --code:#f3f5f8; --bg:#ffffff; }
+* { box-sizing:border-box; }
+html { scroll-behavior:smooth; }
+body { margin:0; font:15px/1.6 "Segoe UI", Arial, sans-serif; color:var(--text); background:var(--bg); }
+header.top { background:linear-gradient(135deg,#0d4f4f,#14857f); color:#fff; padding:28px 32px; }
+header.top h1 { margin:0 0 4px; font-size:28px; font-weight:600; }
+header.top p { margin:0; opacity:.9; }
+.layout { display:flex; align-items:flex-start; max-width:1200px; margin:0 auto; }
+nav.toc { position:sticky; top:0; width:290px; flex:0 0 290px; max-height:100vh; overflow:auto; padding:20px 16px 30px 24px; border-right:1px solid var(--border); font-size:14px; }
+nav.toc h2 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 8px; }
+nav.toc ol { list-style:none; margin:0; padding:0; }
+nav.toc li { margin:1px 0; }
+nav.toc a { display:block; padding:3px 8px; border-radius:4px; color:var(--text); text-decoration:none; }
+nav.toc a:hover { background:var(--accent-soft); color:var(--accent); }
+nav.toc ol ol { padding-left:14px; font-size:13px; }
+main { flex:1; min-width:0; padding:10px 36px 60px; }
+h2 { font-size:23px; margin:42px 0 10px; padding-bottom:6px; border-bottom:2px solid var(--accent-soft); }
+h3 { font-size:18px; margin:28px 0 8px; }
+h4 { font-size:15px; margin:20px 0 4px; }
+p, li { max-width:860px; }
+code, kbd, pre { font-family:Consolas, "Cascadia Mono", monospace; font-size:13px; }
+code { background:var(--code); padding:1px 5px; border-radius:3px; }
+pre { background:var(--code); border:1px solid var(--border); border-radius:6px; padding:10px 14px; overflow:auto; }
+kbd { background:#fff; border:1px solid #b9c3cf; border-bottom-width:2px; border-radius:4px; padding:1px 6px; }
+table { border-collapse:collapse; margin:10px 0 16px; width:100%; max-width:960px; font-size:14px; }
+th, td { border:1px solid var(--border); padding:6px 10px; text-align:left; vertical-align:top; }
+th { background:var(--accent-soft); }
+tr:nth-child(even) td { background:#fafbfc; }
+.note, .warn, .tip { border-left:4px solid var(--accent); background:var(--accent-soft); padding:8px 14px; margin:14px 0; border-radius:0 6px 6px 0; max-width:860px; }
+.warn { border-color:#d97706; background:#fff4e0; }
+.tip { border-color:#2f9e63; background:#e6f6ed; }
+footer { border-top:1px solid var(--border); padding:18px 36px; color:var(--muted); font-size:13px; text-align:center; }
+a { color:var(--accent); }
+@media (max-width:860px) { .layout { display:block; } nav.toc { position:static; width:auto; max-height:none; border-right:0; border-bottom:1px solid var(--border); } main { padding:10px 18px 40px; } }
+@media print { nav.toc { display:none; } header.top { background:#fff; color:#000; } }
+</style>
+<link rel="icon" href="../assets/favicon.png" type="image/png">
+<style>
+.site-header{background:#0d4f4f;color:#fff;font:15px/1.4 "Segoe UI",system-ui,Arial,sans-serif}
+.site-header .wrap{max-width:1200px;margin:0 auto;padding:8px 24px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:6px 24px}
+.site-header a{color:#fff;text-decoration:none}
+.site-header .brand{display:flex;align-items:center;gap:10px;font-weight:600;font-size:17px}
+.site-header .brand img{border-radius:6px}
+.site-header nav a{padding:5px 11px;border-radius:6px;opacity:.92}
+.site-header nav a:hover,.site-header nav a[aria-current="page"]{background:rgba(255,255,255,.16);opacity:1}
+footer a{margin:0 4px}
+</style>
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="../"><img src="../assets/icon-120.png" alt="" width="32" height="32"><span>Spark Drawing QA</span></a><nav aria-label="Main"><a href="../">Home</a><a href="../help/" aria-current="page">Help</a><a href="../privacy-policy.html">Privacy</a><a href="../eula.html">License</a><a href="../#support">Support</a></nav></div></header>
+<header class="top">
+<h1>Spark Drawing QA</h1>
+<p>Rules, layers, blocks, attributes and names in many drawings at once &middot; AutoCAD and Civil 3D 2022 - 2027 &middot; User guide</p>
+</header>
+<div class="layout">
+<nav class="toc" aria-label="Table of contents">
+<h2>Contents</h2>
+<ol>
+<li><a href="#overview">1. What it does</a></li>
+<li><a href="#install">2. Installation</a></li>
+<li><a href="#quick">3. Getting started</a></li>
+<li><a href="#files">4. Drawings</a></li>
+<li><a href="#report">5. Check &amp; Fix</a></li>
+<li><a href="#layers">6. Layers</a></li>
+<li><a href="#attributes">7. Attributes</a></li>
+<li><a href="#copy">8. Copy</a></li>
+<li><a href="#rulesets">9. Rule sets</a></li>
+<li><a href="#standard">10. Layer standard</a></li>
+<li><a href="#rules">11. Rules that correct</a></li>
+<li><a href="#names">12. Names of files, blocks and attributes</a></li>
+<li><a href="#preview">13. Preview and apply</a></li>
+<li><a href="#log">14. Log</a></li>
+<li><a href="#subscription">15. Subscription</a></li>
+<li><a href="#questions">16. Questions</a></li>
+<li><a href="#support">17. Support</a></li>
+</ol>
+</nav>
+<main>
+<h2 id="overview">1. What it does</h2>
+<p>Spark Drawing QA checks and corrects the drawings of a project, many at once or only the one that is open. It works in AutoCAD and Civil 3D 2022 to 2027.</p>
+<ul>
+<li>See in a report what does not follow the rules of the project, and correct it with a click.</li>
+<li>Keep a rule set for each project: how layers are named and look, how files, blocks and attributes are named, and what has to be corrected.</li>
+<li>See all layers of all drawings in one table and change names, colors, linetypes, lineweights and every other property.</li>
+<li>Change how layers look in the viewports of layouts, with a picture of the viewport next to the table.</li>
+<li>See all block references with their real names, places and attributes; fill in, rename, move.</li>
+<li>Copy blocks to the same place in other drawings or layouts, and update the attributes or layers of other drawings from one drawing.</li>
+</ul>
+<div class="tip"><b>Nothing is written while you work.</b> Everything you type and everything a rule wants is collected first. <b>Preview</b> shows each change with the old and the new value; only the ticked ones are written.</div>
+<p>Everything works for 30 days after the first start; after that you need a <a href="#subscription">subscription</a>. Your drawings are never sent anywhere.</p>
+<h2 id="install">2. Installation</h2>
+<ol>
+<li>Close AutoCAD and Civil 3D.</li>
+<li>Run the installer you downloaded from the Autodesk store. Without an installer: copy the folder <code>Spark.DrawingQA.bundle</code> to <code>%AppData%\Autodesk\ApplicationPlugins</code>.</li>
+<li>Start AutoCAD. The tab <b>Add-ins</b> has the panel <b>Spark Drawing QA</b>. You can also type <code>SPKDRAWINGQA</code>.</li>
+</ol>
+<p>To remove it, close AutoCAD and uninstall <b>Spark Drawing QA</b> in the settings of Windows (<em>Apps &gt; Installed apps</em>), or delete the folder of the bundle. Your rule sets, settings and logs stay (see <a href="#log">Log</a>). Uninstalling does not cancel your <a href="#subscription">subscription</a>.</p>
+<h2 id="quick">3. Getting started</h2>
+<ol>
+<li>Open a drawing and start <b>Drawing QA</b>. For more drawings choose <b>Files</b> at the top left and add drawings or a folder. The tabs show the ticked drawings.</li>
+<li>Choose the tab <b>Rule Sets</b>. Click the <b>Import</b> icon to take the rule set of a colleague, or make one: <b>Take layers from a drawing...</b> fills the layer standard from a drawing that is right.</li>
+<li>Go to the tab <b>Check &amp; Fix</b> and choose the rule set: <b>Rule set for all</b>, or another one for each drawing in the table.</li>
+<li>The list below shows the errors. Click <b>Correct all</b>, or tick the errors to correct.</li>
+<li>Change what you like on the tab <b>Edit</b>, which has <b>Layers</b>, <b>Attributes</b> and <b>Copy</b>: click a cell and type. Changed cells have another color; the tooltip shows the value before.</li>
+<li>Click <b>Preview</b>, read the list, take away the ticks you do not want, and click <b>Apply</b>.</li>
+</ol>
+<h3>Tables and tabs</h3>
+<ul>
+<li>The small buttons at the top right hide parts of the window and show them again: the drawings at the left, and on <b>Check &amp; Fix</b> the table of drawings and the list of errors. The other parts get the room.</li>
+<li>Click the heading of a column to sort by it: up, down, and back to the usual order.</li>
+<li>Click the funnel in a heading to filter, as in Excel: tick the values to show, or search for them. A filled funnel means that the column is filtered. Rows that are hidden are not changed by <b>Correct all</b> or by a tick for all.</li>
+<li>Drag a heading to put the column at another place. Drag a tab to change the order of the tabs. Both orders are kept.</li>
+<li><b>Preview</b> and <b>Discard</b> at the top right belong to all tabs: <b>Discard</b> forgets every change that is not applied yet.</li>
+</ul>
+<h2 id="files">4. Drawings</h2>
+<table>
+<tr><th>Choice</th><th>What the tables show</th></tr>
+<tr><td>Current drawing</td><td>The drawing that is active in AutoCAD. When you go to another drawing, the tables follow.</td></tr>
+<tr><td>Files</td><td>All ticked drawings of the list. Add drawings, a folder, or all open drawings; you can also drop files on the list.</td></tr>
+</table>
+<p>Drawings do not have to be open. Marks in the list show which drawing is open in AutoCAD, which one cannot be changed (read-only, or open at a colleague) and how many changes wait for it.</p>
+<p><b>Read again</b> reads the drawings once more, for example after you drew something. Changes that are not applied yet stay.</p>
+<p>Each drawing can have its own rule set, for example the one of its project: choose it on the tab <b>Check &amp; Fix</b>. The list shows the rule set and the number of errors of each drawing; <b>OK</b> means there are none.</p>
+<h2 id="report">5. Check &amp; Fix</h2>
+<p><b>Rule set for all</b> gives all ticked drawings the same rule set. In the table each drawing can have another one.</p>
+<p>The table shows for each drawing how many errors there are in its file name, layers, blocks and attributes, and how many layers are not used. Click a number to see only these. A line (<b>&ndash;</b>) means that the rule set has no rules for it.</p>
+<p>The list below shows the errors in parts: <b>File names</b>, <b>Layers</b>, <b>Blocks</b>, <b>Attributes</b> and <b>Not used</b>; <b>All</b> shows everything. For each error you see the object, what is wrong, how it is and how it must be, and which rule says so.</p>
+<ul>
+<li><b>Correct all</b> or <b>Correct ticked</b> takes what the rules want. The changes then wait in the preview.</li>
+<li><b>Edit</b> helps with a name that no rule can correct: choose the parts from drop-down lists, for example the discipline and the floor. The values of the lists can be added and deleted there too.</li>
+<li>Several names at once: select the lines with Ctrl or Shift and click <b>Edit</b> in one of them. A table opens with the <b>Old</b> names and the <b>New</b> ones. Choose a name of the standard in the list, or type a new one. The same layer in several drawings is one line. Lines without a new name stay as they are.</li>
+<li>A click on one of the selected tick boxes, or the space bar, ticks all selected lines. <b>Edit ticked</b> opens the same table for them.</li>
+<li>What is corrected but not applied yet stays in the list with a mark.</li>
+<li><b>Save report...</b> makes a web page for printing or a table for Excel (CSV).</li>
+</ul>
+<p>The report is always up to date: it follows every change in the drawings, in the tables and in the rule sets.</p>
+<h2 id="layers">6. Layers</h2>
+<p>Open the tab <b>Edit</b> and choose <b>Layers</b>.</p>
+<h3>Model space</h3>
+<p>One table with the layers of all ticked drawings and all their properties. <b>Same layers in one row</b> puts layers with the same name together: a change then goes to all these drawings. Where the drawings differ the cell says <b>*Varies*</b>.</p>
+<ul>
+<li><b>Used</b> says if there is an object on the layer, in the drawing or in its blocks. A rule set can turn this off.</li>
+<li><b>Rules</b> runs the rules for layers of the rule sets that the ticked drawings have. Take away the tick of a rule to leave it out.</li>
+<li>Select several rows and change one cell: all selected rows get the value.</li>
+<li>Give a layer the name of another layer to merge them. The preview marks this line and does not tick it: tick it to move the objects to the other layer and delete this one.</li>
+<li>The layers <b>0</b> and <b>Defpoints</b> and layers of external references cannot be renamed.</li>
+<li>You can freeze the current layer of a drawing too. AutoCAD does not allow that directly, so another layer becomes current first; when no other layer is thawed, a new one is made. The preview says so.</li>
+<li>The plot style can only be set in drawings with named plot styles (STB).</li>
+</ul>
+<h3>Layouts</h3>
+<p>Choose a drawing, a layout and a viewport (or all viewports). The table shows what the viewport changes on each layer. An empty value means <b>As the layer</b>: the viewport shows the color, linetype or lineweight of the layer itself.</p>
+<p>The picture on the right shows the viewport with your changes, before they are applied. The button <b>Hide preview</b> gives the table more room, <b>Show preview</b> brings the picture back. Turn the wheel to zoom, drag to move, double-click to see everything, and click a line to find its layer in the table.</p>
+<h2 id="attributes">7. Attributes</h2>
+<p>Open the tab <b>Edit</b> and choose <b>Attributes</b>.</p>
+<p>All attributes of all ticked drawings in one table. When the attribute belongs to a block, the column <b>Block</b> shows the real name of the block (also of dynamic blocks); the others say <b>Without a block</b>.</p>
+<table>
+<tr><th>Column</th><th>A new value</th></tr>
+<tr><td>Block</td><td>renames the block in the drawing, for all its references</td></tr>
+<tr><td>Attribute</td><td>renames the attribute, in the block and in all its references. The name has no spaces and is always in capital letters; AutoCAD wants it so.</td></tr>
+<tr><td>Value</td><td>changes the value here</td></tr>
+<tr><td>X, Y</td><td>moves the block with all its attributes, or the attribute without a block. The numbers are world coordinates in the units of the drawing; a block inside another block cannot be moved here.</td></tr>
+<tr><td>Default value</td><td>is what the next inserted block gets</td></tr>
+</table>
+<ul>
+<li>The list above the table shows all attributes, those without a block, or those of one block. <b>Blocks without attributes</b> lists the blocks that have none, so that you can rename and move them too.</li>
+<li><b>Same attributes in one row</b> puts the same attribute of the same block together. A new value then goes to all of them, in all ticked drawings.</li>
+<li><b>Rules</b> runs the attribute rules of the rule sets.</li>
+<li>An attribute with several lines shows <code>\P</code> for each line break and the codes of its format (bold, color). Leave them where they are, or the format is lost.</li>
+<li>AutoCAD shows the name of an attribute without a block in the drawing, not its value.</li>
+</ul>
+<h2 id="copy">8. Copy</h2>
+<p><b>Copy</b> on the tab <b>Edit</b> takes things from one drawing into others. Choose at the top what: <b>Blocks</b>, <b>Attribute values</b> or <b>Layer settings</b>. Nothing is written before you apply it in the preview.</p>
+<h3>Blocks</h3>
+<ol>
+<li>Choose the drawing and the space (Model or a layout) to copy from, and tick the blocks.</li>
+<li>Tick the drawings and spaces to copy to.</li>
+<li>Click <b>Add to the changes</b>. The copies are in the preview like every other change.</li>
+</ol>
+<p>The copies have the same coordinates, size, rotation, layer and attributes. When the same block is already at the same place, the copy is left out. When the target has another block with the same name, you choose whether its own look stays or is replaced. Replacing changes all references of this block in the target; it is not possible for dynamic and annotative blocks and for blocks with a base point other than 0,0,0.</p>
+<h3>Attribute values</h3>
+<p>Updates the attributes of other drawings with the values of one drawing, for example the title block.</p>
+<ol>
+<li>Choose the drawing with the right values. To see only one block, choose it in the second list.</li>
+<li>Tick the values to take over, or all of them with the box in the header.</li>
+<li>Tick the drawings to update. Each one shows how many values change.</li>
+<li>Click <b>Add to the changes</b>.</li>
+</ol>
+<p>Blocks and attributes are found by their names. When the source has several values for the same attribute, such as a scale for each layout, each block gets the value of the block at the same place; if there is none, the value from the layout with the same name; if there is none, the only value of the drawing. When it is still not clear, the attribute stays as it is and counts as <b>left out</b>: tick only one of the values to give it to all blocks.</p>
+<h3>Layer settings</h3>
+<p>Updates the layers of other drawings that have the same names. Tick the layers, choose at the bottom which settings to take over (color, linetype, lineweight and others), and tick the drawings. Layers that a drawing does not have are not added, and the settings of single viewports stay.</p>
+<p>Shorter: tick rows in Layers or Attributes and click <b>Update other drawings</b> (the arrow next to <b>Rules</b>). Copy opens with these rows ticked.</p>
+<h2 id="rulesets">9. Rule sets</h2>
+<p>A rule set has a name and many rules. Make one for each project or client; add, rename, copy and delete them at the left of the tab <b>Rule Sets</b>.</p>
+<table>
+<tr><th>Part</th><th>What it does</th></tr>
+<tr><td>Layer standard</td><td>Which names layers can have, and how these layers look</td></tr>
+<tr><td>Layer rules</td><td>Correct layers: new names and settings, in the drawing or in viewports</td></tr>
+<tr><td>Attribute rules</td><td>Give attributes a value, or rename attributes and blocks</td></tr>
+<tr><td>File names, Block names, Attribute names</td><td>Check names</td></tr>
+<tr><td>Options</td><td>Show if a layer is used; report layers that are not in the layer standard; names that need no check</td></tr>
+</table>
+<p>The <b>Export</b> icon under the list of rule sets saves one rule set or all of them in a JSON file for your colleagues, the <b>Import</b> icon reads such a file. When you have the rule set already, you choose whether to replace it or to keep both.</p>
+<h2 id="standard">10. Layer standard</h2>
+<p>Each line is a name and what a layer with this name must have: color, linetype, lineweight and more. What is empty is not checked. A line without settings only allows the name. A new line checks everything: a white layer that is on and plots, without a description. Take the tick away from what does not matter.</p>
+<h3>One name, or built from parts</h3>
+<p><b>One name</b> is exactly this layer, for example <code>A-WALL</code>. <b>Built from parts</b> stands for many layers: put the name together from left to right. The <b>+</b> icon adds a part; then choose what it is.</p>
+<table>
+<tr><th>Part</th><th>Example</th></tr>
+<tr><td>Letters</td><td>exactly 4, or from 2 to 5; capital, small or both</td></tr>
+<tr><td>Number</td><td>2 digits, the number from 01 to 20</td></tr>
+<tr><td>Letters or digits (not for file names)</td><td>from 1 to 4</td></tr>
+<tr><td>One of a list</td><td>A, S, M, E: a drop-down list, add and delete values there</td></tr>
+<tr><td>Fixed text</td><td><code>-</code> or <code>A-ZONE-</code></td></tr>
+<tr><td>These characters (not for file names)</td><td>1 of TYXAR</td></tr>
+<tr><td>Anything</td><td>for the rest of a name</td></tr>
+</table>
+<p>The <b>Note</b> at the right of a part says what it means, for example Floor. The report and its <b>Edit</b> window show it; the name itself does not change.</p>
+<p>A part can be optional. Example: <code>A-ZONE-[Number]</code> with a number from 01 to 20 fits <code>A-ZONE-01</code> but not <code>A-ZONE-33</code>.</p>
+<p><b>From name...</b> makes the parts for you: type a name that is right and click <b>Apply</b>. <b>Try a name</b> shows if a name fits and where it goes wrong, and how many layers of the drawings fit.</p>
+<ul>
+<li>A layer gets the settings of its line. One exact name goes before names that are built; among these the first line that fits counts.</li>
+<li>With <b>Only layers of the layer standard</b> (Options) every layer whose name fits no line is an error.</li>
+<li><b>Take layers from a drawing...</b> adds all layers of a drawing with their settings.</li>
+</ul>
+<h2 id="rules">11. Rules that correct</h2>
+<p>The rules of a rule set correct drawings. Run them with the button <b>Rules</b> on the tabs Layers and Attributes, or let the report correct what they find. Rules run from top to bottom, the layer standard after the layer rules: a layer with a new name gets the settings of this name. When two rules set the same value, the lower one wins. When you run rules again, they start from the drawings as they are and from what you typed; what they wanted before is forgotten. A rule finds its objects by name:</p>
+<table>
+<tr><th>Condition</th><th>Example</th><th>Fits</th></tr>
+<tr><td>equals</td><td>A-WALL</td><td>A-WALL, a-wall</td></tr>
+<tr><td>contains</td><td>WALL</td><td>A-WALL, OLD_WALL-2</td></tr>
+<tr><td>does not contain</td><td>OLD</td><td>A-WALL</td></tr>
+<tr><td>starts with</td><td>A-</td><td>A-WALL, A-DOOR</td></tr>
+<tr><td>ends with</td><td>-TEXT</td><td>A-TEXT, S-TEXT</td></tr>
+</table>
+<p>Capital and small letters are the same. Several conditions can be put together: all of them, or at least one.</p>
+<h3>Layer rules</h3>
+<p>Give layers a new name, settings, or both. The new name can be a fixed name, a replaced part, or a text before or after the name. When a layer with the new name is already there, the rule moves the objects to it, or leaves the layer as it is; you choose. A layer rule can also be for the viewports of layouts: then it sets the overrides of the viewports.</p>
+<h3>Attribute rules</h3>
+<p>Each rule does one of three things:</p>
+<ul>
+<li><b>Sets a value</b>: gives an attribute a value in all references, if you like only where it is empty or has a certain value.</li>
+<li><b>Renames attributes</b>, in the block and in all references.</li>
+<li><b>Renames blocks</b>: all references show the new name.</li>
+</ul>
+<p>The first two can also be for attributes without a block. The order counts: a rule for the block <code>TITLE</code> finds it only when the rule that gives it this name stands above. A value can have placeholders:</p>
+<table>
+<tr><th>Placeholder</th><th>Becomes</th></tr>
+<tr><td><code>{FileName}</code></td><td>the name of the drawing without .dwg</td></tr>
+<tr><td><code>{Layout}</code></td><td>the layout the block stands in</td></tr>
+<tr><td><code>{Block}</code></td><td>the name of the block</td></tr>
+<tr><td><code>{Date}</code></td><td>today, as 2026-12-31; <code>{Date:dd.MM.yyyy}</code> gives 31.12.2026</td></tr>
+<tr><td><code>{Value}</code></td><td>the value before, for example <code>{Value}-A</code></td></tr>
+</table>
+<h2 id="names">12. Names of files, blocks and attributes</h2>
+<p>File names, block names and the names of attributes are checked with naming rules, built from the same parts as in the <a href="#standard">layer standard</a>.</p>
+<p>Example for <code>ARC_K01_H1_E00_N100</code>: one of ARC, STR, MEP + "_K" + number from 01 to 20 + "_H" + 1 digit + ...</p>
+<p>There can be several rules for the same kind of name. A name is right when it fits one of them. Unlike in the other rules, capital and small letters are different here: <code>arc</code> does not fit <code>ARC</code>. For a wrong name the report says where it goes wrong: <i>Expected 2 digits after "ARC_K"; found "1_H1".</i></p>
+<p>A new file name is a change like every other: click <b>Edit</b> in the report, look at the preview, apply. Only closed drawings can be renamed. Drawings that use the file as an external reference have to be pointed to the new name.</p>
+<h2 id="preview">13. Preview and apply</h2>
+<table>
+<tr><th>Mark</th><th>Meaning</th></tr>
+<tr><td>none</td><td>The change can be written.</td></tr>
+<tr><td>Warning</td><td>It can be written, but read the note first: two layers are merged, a field becomes plain text, the units differ.</td></tr>
+<tr><td>Lock</td><td>It cannot be written. The note says why.</td></tr>
+</table>
+<ul>
+<li><b>Open drawings</b>: all changes are one step; one <b>Undo</b> in AutoCAD takes them back. The drawing is not saved, unless you choose <b>Save open drawings after the change</b>.</li>
+<li><b>Closed drawings</b>: the file is saved in the version it had. With <b>Keep a backup</b> the file as it was stays next to it as .bak.</li>
+<li>When a value in the drawing is no longer the one in the preview, this change is not written and the log says so.</li>
+</ul>
+<h2 id="log">14. Log</h2>
+<p>The tab <b>Log</b> shows what was read, which rules ran, every value that was written with the old and the new one, and everything that failed. The same is in a file in <code>%LocalAppData%\Spark\Logs</code> (<code>DrawingQA_*.log</code>). It stays on your computer.</p>
+<p>Rule sets and settings are in <code>%AppData%\Spark\DrawingQA</code>.</p>
+<h2 id="subscription">15. Subscription</h2>
+<p>Spark Drawing QA is a subscription, monthly or yearly, sold on its page in the Autodesk store (Autodesk Design and Make Marketplace) and paid with PayPal. The prices are shown there. Both plans have the same functions, and the subscription renews until you cancel it. The store offers a 30-day trial, which ends by itself and does not become a paid subscription.</p>
+<h3>Try it first: 30 days free</h3>
+<p>Everything works for 30 days from the first start, without buying anything and without signing in. The banner in the window shows the last day. After that the app is view only until you subscribe or start the trial of the store.</p>
+<h3>Start</h3>
+<ol>
+<li>Get the trial or subscribe on the page of the app in the store, signed in with your Autodesk account. <b>Subscribe</b> in the app opens a page that leads there.</li>
+<li>Sign in to Autodesk in AutoCAD with the <b>same</b> account, or with the account a <a href="#seats">seat</a> was assigned to.</li>
+<li>Start <code>SPKDRAWINGQA</code>. The app checks the subscription in the background. <b>Check again</b> checks at once.</li>
+</ol>
+<h3>What works when</h3>
+<table>
+<tr><th>Situation</th><th>What you can do</th></tr>
+<tr><td>The store confirms your subscription or trial</td><td>Everything.</td></tr>
+<tr><td>The first 30 days after the first start (for your Windows user)</td><td>Everything, without a subscription or sign-in.</td></tr>
+<tr><td>No connection after a successful check</td><td>Everything for 14 days after the last successful check.</td></tr>
+<tr><td>Otherwise: not signed in, no subscription, or it cannot be checked</td><td><b>View only</b>. A banner shows the reason.</td></tr>
+</table>
+<p><b>View only</b> means: you can read drawings, run rules and see the report. You cannot write changes into drawings or save reports. Nothing in your drawings is changed or removed because a subscription ended.</p>
+<h3 id="seats">Cancel, several users, new employee</h3>
+<ul>
+<li><b>Cancel</b> before the next payment: in the store open <em>My products</em>, the page of Spark Drawing QA, <em>Manage subscription</em> (it leads to PayPal), or cancel in your PayPal account. Everything works until the end of the month or year you paid for. Uninstalling the app does not cancel.</li>
+<li><b>Refunds:</b> write to <a href="#support">support</a>. Your legal rights stay as they are.</li>
+<li><b>Several users:</b> each user needs a seat. Choose the number of seats when you buy, then assign each seat to the e-mail address of a user's Autodesk account (<em>My products</em> &gt; the page of Spark Drawing QA &gt; <em>Assigned users</em>). With two or more seats none is assigned by itself, not even to the buyer.</li>
+<li><b>New employee or new account:</b> remove the old user from the seat and assign it to the new one. Then sign in with that account in AutoCAD and click <b>Check again</b>.</li>
+</ul>
+<h3>Firewall and proxy</h3>
+<p>Allow HTTPS to <code>apps.autodesk.com</code>. The app sends your Autodesk user id and the number of the app, no drawing data (see the <a href="PrivacyPolicy.html">Privacy Policy</a>).</p>
+<h2 id="questions">16. Questions</h2>
+<h4>A drawing has a lock in the list.</h4>
+<p>The file is read-only, or it is open in another AutoCAD. The tooltip says which. You can read it, but its changes are blocked.</p>
+<h4>The drawing is in a newer version.</h4>
+<p>An older AutoCAD cannot read it. Use the AutoCAD version the drawing was saved with, or a newer one.</p>
+<h4>Can I use it for Civil 3D drawings?</h4>
+<p>Yes. Layers, viewports, blocks and attributes are the same there. Civil 3D objects stay as they are.</p>
+<h4>I want to go back.</h4>
+<p>Open drawing: Undo. Closed drawing: delete the .dwg and rename the .bak to .dwg.</p>
+<h2 id="support">17. Support</h2>
+<p>Write to <a href="mailto:sparkbimdev@gmail.com">sparkbimdev@gmail.com</a>. Please say which version of the app and of AutoCAD or Civil 3D you use and what you did, and attach the latest <code>DrawingQA_*.log</code> from <code>%LocalAppData%\Spark\Logs</code>. The log contains names and values of your drawings: look at it before you send it.</p>
+</main>
+</div>
+<footer>Spark Drawing QA 1.0.0 &middot; &copy; 2027 Stanislau Paulavitski &middot; <a href="../eula.html">License agreement</a> &middot; <a href="PrivacyPolicy.html">Privacy Policy</a> &middot; <a href="../">Home</a> &middot; <a href="../#support">Support</a></footer>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Spark Drawing QA privacy policy: what the app sends for the subscription check, and what it stores on your computer.">
+<title>Privacy Policy - Spark Drawing QA</title>
+<link rel="icon" href="assets/favicon.png" type="image/png">
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+<header class="site-header"><div class="wrap"><a class="brand" href="./"><img src="assets/icon-120.png" alt="" width="32" height="32"><span>Spark Drawing QA</span></a><nav aria-label="Main"><a href="./">Home</a><a href="help/">Help</a><a href="privacy-policy.html" aria-current="page">Privacy</a><a href="eula.html">License</a><a href="./#support">Support</a></nav></div></header>
+<main class="page">
+<h1>Privacy Policy</h1>
+<p class="muted">Spark Drawing QA for AutoCAD and Civil 3D &middot; Effective date: 2027-01-01</p>
+<h2>Summary</h2>
+<p>Spark Drawing QA works on your computer, inside your AutoCAD or Civil 3D session. It never sends drawings, file names or rule sets. To check your subscription it sends your Autodesk user id and the app's App Store number to Autodesk's server <code>apps.autodesk.com</code>. The publisher runs no server of its own for the app.</p>
+<h2>Who is responsible</h2>
+<p>Stanislau Paulavitski, publisher of Spark Drawing QA. Contact: sparkbimdev@gmail.com</p>
+<h2>Data the app handles on your computer</h2>
+<ul>
+<li><strong>Drawings.</strong> The app reads the drawings you choose: layers, layouts, viewports, blocks, attributes and file names. It writes into them only what you ticked in the preview. Before it changes a closed file it keeps the old one as a <code>.bak</code> file in the same folder (you can switch this off). The publisher never receives any of it.</li>
+<li><strong>Rules and settings.</strong> <code>%AppData%\Spark\DrawingQA\rules.json</code> holds your rule sets and which drawing has which rule set (with the paths of the drawings). <code>%AppData%\Spark\DrawingQA\settings.json</code> holds your settings, for example palette or window, the last folder, and the order of tabs and columns.</li>
+<li><strong>Reports and exports.</strong> Reports (HTML, CSV) and exported rule sets go to the place you choose.</li>
+<li><strong>License file.</strong> <code>%LocalAppData%\Spark\DrawingQA\license.dat</code> holds the results and dates of the last subscription checks, the date of the first start, and SHA-256 hashes of the Autodesk user ids that were checked (not the ids themselves). It is protected with Windows data protection for your Windows account. The date of the first start is also in the registry under <code>HKEY_CURRENT_USER\Software\Spark\DrawingQA</code>.</li>
+<li><strong>Log files.</strong> <code>%LocalAppData%\Spark\Logs\DrawingQA_*.log</code> hold what the tab Log shows: which drawings were read, every value that was written with the old and the new one, and errors. So they contain names and values of your drawings. They do not contain your Autodesk user id, they are never sent anywhere, and they stay until you delete them. If you ask for support you may send a log file by e-mail yourself; check it first.</li>
+</ul>
+<h2>Subscription check</h2>
+<ul>
+<li><strong>What is sent.</strong> An HTTPS request to <code>apps.autodesk.com</code> with your Autodesk user id (the AutoCAD system variable <code>ONLINEUSERID</code>) and the app's App Store number (App ID). The request also carries the app's name and version. No drawing data, file names or computer identifiers are sent. As with every request to a web server, Autodesk can see your IP address and the time.</li>
+<li><strong>When.</strong> In the background when you run the command <code>SPKDRAWINGQA</code> (at most once a day while your subscription is confirmed, otherwise at each run, at least a minute apart), and when you click <em>Check again</em>. If you are not signed in to Autodesk in AutoCAD, there is no id to send.</li>
+<li><strong>What it is used for.</strong> Only to find out whether you may use all functions of the app.</li>
+<li><strong>What comes back.</strong> Whether the subscription for this app and this user id is valid, with the two numbers repeated and a short status message.</li>
+<li><strong>Who receives it.</strong> Autodesk, under its own <a href="https://www.autodesk.com/company/legal-notices-trademarks/privacy-statement">privacy statement</a>. The publisher does not receive this request.</li>
+<li><strong>It cannot be switched off.</strong> The check is how the subscription works. If you do not want it, sign out of Autodesk in AutoCAD (there is no id to send then) or uninstall the app.</li>
+</ul>
+<h2>Buying a subscription</h2>
+<p>You subscribe through the Autodesk App Store and pay with PayPal. Autodesk and PayPal process your purchase data under their own privacy statements. The app never sees your payment details. The publisher, as seller, receives purchase data from Autodesk and PayPal, such as your name, e-mail address and transaction details, and uses it to deliver the subscription and for invoices, taxes, refunds and support. It is kept as long as the law requires for accounting and tax records.</p>
+<h2>Pages the app opens</h2>
+<p><em>Help</em>, <em>Privacy policy</em> and <em>Subscribe</em> open pages of the product site <code>braileee.github.io/Spark.DrawingQA.Pages</code> in your browser when you click them. The app adds nothing about you to these addresses, and the pages use no cookies and no analytics. As with every website, the host (GitHub Pages, GitHub, Inc.) may log the IP address and the time.</p>
+<h2>What the app does not do</h2>
+<ul>
+<li>No telemetry, no analytics, no advertising, no cookies, no automatic update, and no network access except what is described above.</li>
+<li>No collection of names, e-mail addresses, computer identifiers or usage statistics by the app.</li>
+<li>No sale of data.</li>
+</ul>
+<h2>Third parties and how they protect the data</h2>
+<p>The app passes data to one third party only: Autodesk, which receives the Autodesk user id it issued itself and the App ID. The app contains no components of analytics tools, advertising networks or other third parties, and the publisher has no affiliates that receive data.</p>
+<p>Autodesk (subscription check and store), PayPal (payment) and GitHub (product site) are bound by their own privacy statements and by data protection law. The publisher works only with providers that give this data the same or equal protection as this policy, and gives them nothing beyond what is described here.</p>
+<h2>Legal basis</h2>
+<p>The subscription check and the handling of purchase data are needed to perform the contract with you (the license agreement and your subscription). Tax and accounting records are kept because the law requires it.</p>
+<h2>Withdrawing consent</h2>
+<p>You can stop all processing at any time: sign out of Autodesk in AutoCAD or uninstall the app, which ends the subscription check; cancel the subscription in the store or in PayPal; and delete the files named below. What was done before stays lawful. Requests about data held by Autodesk, PayPal or GitHub go to them; the publisher helps if you write to the address under Contact.</p>
+<h2>Keeping and deleting data</h2>
+<p>The publisher keeps no data that comes from the app itself. The files on your computer stay until you delete them: the folders <code>%AppData%\Spark\DrawingQA</code> and <code>%LocalAppData%\Spark\DrawingQA</code>, the files <code>DrawingQA_*.log</code> in <code>%LocalAppData%\Spark\Logs</code>, and the registry key <code>HKEY_CURRENT_USER\Software\Spark\DrawingQA</code>. Uninstalling the app removes its program files only.</p>
+<p>To ask what purchase data the publisher holds about you, or to have it corrected or deleted as far as the law allows, contact the publisher (see Contact). You get an answer within 30 days. E-mails you send to support, with their attachments, are kept only as long as they are needed to help you, and are deleted earlier when you ask for it. You may also have the right to complain to your data protection authority.</p>
+<h2>Children</h2>
+<p>The app is a professional tool and is not directed at children. A subscription requires an age of at least 18.</p>
+<h2>Autodesk App Store</h2>
+<p>Autodesk's own privacy statement governs the store, your Autodesk account and the download. This policy covers the app and the publisher.</p>
+<h2>Changes</h2>
+<p>If the app ever changes how it handles data, this policy will be updated before the change and the effective date will change.</p>
+<h2>Contact</h2>
+<p>Questions about privacy: sparkbimdev@gmail.com</p>
+</main>
+<footer class="site-footer"><div class="wrap"><p>Spark Drawing QA 1.0.0 &middot; &copy; 2027 Stanislau Paulavitski</p><p><a href="./">Home</a> &middot; <a href="help/">Help</a> &middot; <a href="privacy-policy.html">Privacy</a> &middot; <a href="eula.html">License</a> &middot; <a href="./#support">Support</a></p></div></footer>
+</body>
+</html>
