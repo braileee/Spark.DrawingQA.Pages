@@ -15,14 +15,14 @@
 <h1>Privacy Policy</h1>
 <p class="muted">Spark Drawing QA for AutoCAD and Civil 3D &middot; Effective date: 2027-01-01</p>
 <h2>Summary</h2>
-<p>Spark Drawing QA works on your computer, inside your AutoCAD or Civil 3D session. It never sends drawings, file names or rule sets. To check your subscription it sends your Autodesk user id and the app's App Store number to Autodesk's server <code>apps.autodesk.com</code>. The publisher runs no server of its own for the app.</p>
+<p>Spark Drawing QA works on your computer, inside your AutoCAD or Civil 3D session. It never sends drawings, file names, standards or actions. To check your subscription it sends your Autodesk user id and the app's App Store number to Autodesk's server <code>apps.autodesk.com</code>. The publisher runs no server of its own for the app.</p>
 <h2>Who is responsible</h2>
 <p>Stanislau Paulavitski, publisher of Spark Drawing QA. Contact: sparkbimdev@gmail.com</p>
 <h2>Data the app handles on your computer</h2>
 <ul>
 <li><strong>Drawings.</strong> The app reads the drawings you choose: layers, layouts, viewports, blocks, attributes and file names. It writes into them only what you apply in the preview. Before it changes a closed file it keeps the old one as a <code>.bak</code> file in the same folder (you can switch this off). The publisher never receives any of it.</li>
-<li><strong>Rules and settings.</strong> <code>%AppData%\Spark\DrawingQA\rules.json</code> holds your rule sets and which drawing has which rule set (with the paths of the drawings). <code>%AppData%\Spark\DrawingQA\settings.json</code> holds your settings, for example palette or window, the last folder, and the order of tabs and columns.</li>
-<li><strong>Reports and exports.</strong> Reports (Excel, HTML, CSV) and exported rule sets go to the place you choose.</li>
+<li><strong>Standards, actions and settings.</strong> <code>%AppData%\Spark\DrawingQA\rules.json</code> holds your standards, your actions (with the paths of the drawings they copy from or to) and which drawing has which standard (with the paths of the drawings). <code>%AppData%\Spark\DrawingQA\settings.json</code> holds your settings, for example palette or window, the last folder, and the order of tabs and columns.</li>
+<li><strong>Reports and exports.</strong> Reports (Excel, HTML, CSV) and exported standards and actions go to the place you choose.</li>
 <li><strong>License file.</strong> <code>%LocalAppData%\Spark\DrawingQA\license.dat</code> holds the results and dates of the last subscription checks, the date of the first start, and SHA-256 hashes of the Autodesk user ids that were checked (not the ids themselves). It is protected with Windows data protection for your Windows account. The date of the first start is also in the registry under <code>HKEY_CURRENT_USER\Software\Spark\DrawingQA</code>.</li>
 <li><strong>Log files.</strong> <code>%LocalAppData%\Spark\Logs\DrawingQA_*.log</code> hold what the tab Log shows: which drawings were read, every value that was written with the old and the new one, and errors. So they contain names and values of your drawings. They do not contain your Autodesk user id, they are never sent anywhere, and they stay until you delete them. If you ask for support you may send a log file by e-mail yourself; check it first.</li>
 </ul>
