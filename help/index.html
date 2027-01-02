@@ -69,19 +69,25 @@ footer a{margin:0 4px}
 <li><a href="#quick">3. Getting started</a>
 <ol><li><a href="#tables">Tables and tabs</a></li>
 <li><a href="#settings">Settings: palette or window</a></li></ol></li>
-<li><a href="#files">4. Drawings</a></li>
+<li><a href="#files">4. Drawings</a>
+<ol><li><a href="#add">Add drawings</a></li>
+<li><a href="#collections">Collections</a></li>
+<li><a href="#projectwise">Drawings from ProjectWise</a></li></ol></li>
 <li><a href="#report">5. Report</a>
 <ol><li><a href="#newnames">New names</a></li></ol></li>
 <li><a href="#layers">6. Layers</a>
-<ol><li><a href="#layernames">New names for layers</a></li>
+<ol><li><a href="#copysettings">Copy settings from another layer</a></li>
+<li><a href="#layernames">New names for layers</a></li>
 <li><a href="#layouts">Layouts</a></li></ol></li>
 <li><a href="#attributes">7. Attributes</a></li>
 <li><a href="#standards">8. Standards</a>
 <ol><li><a href="#options">Options</a></li></ol></li>
-<li><a href="#standard">9. Layer standard</a></li>
-<li><a href="#names">10. Names of files, blocks and attributes</a></li>
+<li><a href="#standard">9. Layer name standard</a></li>
+<li><a href="#names">10. Names of files and blocks, names and values of attributes</a>
+<ol><li><a href="#attributenames">Attribute name standard</a></li>
+<li><a href="#attributevalues">Attribute value standard</a></li></ol></li>
 <li><a href="#actions">11. Actions</a>
-<ol><li><a href="#steps">The seven kinds of steps</a></li>
+<ol><li><a href="#steps">The eight kinds of steps</a></li>
 <li><a href="#star">Names with *</a></li>
 <li><a href="#actionlayers">Layers in an action</a></li>
 <li><a href="#copy">Copy a block</a></li>
@@ -101,11 +107,12 @@ footer a{margin:0 4px}
 <p>Spark Drawing QA checks and corrects the drawings of a project, many at once or only the one that is open. It works in AutoCAD and Civil 3D 2022 to 2027.</p>
 <ul>
 <li>See in a report what does not follow the standard of the project, and correct it with a click.</li>
-<li>Keep a standard for each project: how layers are named and look, and how files, blocks and attributes are named.</li>
+<li>Keep a standard for each project: how layers are named and look, how files, blocks and attributes are named, and which values attributes can have.</li>
 <li>See all layers of all drawings in one table and change names, colors, linetypes, lineweights and every other property.</li>
-<li>Change how layers look in the viewports of layouts, with a picture of the viewport next to the table.</li>
+<li>Change how layers look in the viewports of layouts.</li>
 <li>See all block references with their real names, places and attributes; fill in, rename, move.</li>
-<li>Put work that comes back into an action, a list of steps for many drawings. It gives layers, blocks and attributes other names, changes values and copies blocks.</li>
+<li>Put work that comes back into an action, a list of steps for many drawings. It gives layers, blocks and attributes other names, gives layers the settings of the standard, changes values and copies blocks.</li>
+<li>Keep the drawings of each project as a collection and go from one to the other with a click. Drawings come from a drive or from ProjectWise.</li>
 </ul>
 <div class="tip"><b>Nothing is written while you work.</b> Everything you type, and everything a standard or an action wants, is collected first. <b>Preview</b> shows each change with the old and the new value; you apply all of them or only the ones you select.</div>
 <p>Everything works for 30 days after the first start; after that you need a <a href="#subscription">subscription</a>. Your drawings are never sent anywhere.</p>
@@ -115,14 +122,14 @@ footer a{margin:0 4px}
 <li>Run the installer you downloaded from the Autodesk store. Without an installer: copy the folder <code>Spark.DrawingQA.bundle</code> to <code>%AppData%\Autodesk\ApplicationPlugins</code>.</li>
 <li>Start AutoCAD. The tab <b>Add-ins</b> has the panel <b>Spark Drawing QA</b>. You can also type <code>SPKDRAWINGQA</code>.</li>
 </ol>
-<p>To remove it, close AutoCAD and uninstall <b>Spark Drawing QA</b> in the settings of Windows (<em>Apps &gt; Installed apps</em>), or delete the folder of the bundle. Your standards, actions, settings and logs stay (see <a href="#log">Log</a>). Uninstalling does not cancel your <a href="#subscription">subscription</a>.</p>
+<p>To remove it, close AutoCAD and uninstall <b>Spark Drawing QA</b> in the settings of Windows (<em>Apps &gt; Installed apps</em>), or delete the folder of the bundle. Your standards, actions, collections, settings and logs stay (see <a href="#log">Log</a>). Uninstalling does not cancel your <a href="#subscription">subscription</a>.</p>
 <h2 id="quick">3. Getting started</h2>
 <ol>
-<li>Open a drawing and start <b>Drawing QA</b>. For more drawings choose <b>Files</b> at the top left and add drawings or a folder. The tabs show the drawings that are selected in the list: click one, or select several with Ctrl or Shift.</li>
-<li>Choose the tab <b>Standards</b>. Click the <b>Import</b> icon to take the standard of a colleague, or make one: <b>Take layers from a drawing...</b> fills the layer standard from a drawing that is right.</li>
-<li>Go to the tab <b>Report</b> and choose the standard: <b>Standard for all</b>, or another one for each drawing in the table.</li>
+<li>Start <b>Drawing QA</b>. The list of drawings at the left is empty at first. Click <b>+</b> above it to <a href="#add">add drawings</a>, or the icon beside it to add the drawing that is open in front of you. The tabs show the drawings that are selected in the list: click one, or select several with Ctrl or Shift.</li>
+<li>Choose the tab <b>Standards</b>. Click the <b>Import</b> icon to take the standard of a colleague, or make one: <b>Take layers from a drawing...</b> fills the layer name standard from a drawing that is right.</li>
+<li>Go to the tab <b>Report</b> and choose the standard of each drawing in the table. For several drawings at once, select their rows with Ctrl or Shift and choose it in one of them.</li>
 <li>The list below shows the errors of all these drawings. Click <b>Correct all</b>, or select the errors to correct and click <b>Correct selected</b>.</li>
-<li>Change what you like on the tab <b>Overview</b>, which has <b>Layers</b> and <b>Attributes</b>: click a cell and type. Changed cells have another color; the tooltip shows the value before.</li>
+<li>Change what you like on the tab <b>Editor</b>, which has <b>Layers</b> and <b>Attributes</b>: click a cell and type. Changed cells have another color; the tooltip shows the value before.</li>
 <li>Click <b>Preview</b>, read the list and click <b>Apply all</b>. To write only some of the changes, select them and click <b>Apply selected</b>; the others stay in the preview.</li>
 </ol>
 <p>For work on many drawings, or work that comes back, make an <a href="#actions">action</a>. Three examples show how:</p>
@@ -132,10 +139,10 @@ footer a{margin:0 4px}
 <li><a href="#examplevalue">All title blocks get a new value</a>.</li>
 </ul>
 <h3 id="tables">Tables and tabs</h3>
-<p>The tabs are <b>Report</b>, <b>Overview</b>, <b>Standards</b>, <b>Actions</b> and <b>Log</b>.</p>
+<p>The tabs are <b>Report</b>, <b>Editor</b>, <b>Standards</b>, <b>Actions</b> and <b>Log</b>.</p>
 <ul>
 <li>Click a row to select it. Ctrl and a click adds a row or takes it out, Shift and a click selects all rows up to this one, Ctrl+A selects all. What you do in one of the selected rows is done in all of them. This is the same in every table and in the list of drawings.</li>
-<li>Gray cells are read-only, and a lock in the heading marks a column that cannot be edited. All other cells can be edited. A gray cell with hatching is locked only in this row; the tooltip says why.</li>
+<li>Gray cells are read-only, and a lock in the heading marks a column that cannot be edited. All other cells can be edited. A gray cell with hatching is locked only in this row, for example because the drawing is <a href="#locked">open at a colleague</a>; the tooltip says why.</li>
 <li>Small buttons hide parts of the window and show them again: the list of drawings, on <b>Report</b> the table of drawings and the list of errors, and on <b>Actions</b> the list of actions. The other parts get the room.</li>
 <li>Click the heading of a column to sort by it: up, down, and back to the usual order. A row that moves to another place because you changed it stays selected and in view.</li>
 <li>Click the funnel in a heading to filter, as in Excel: tick the values to show, or search for them. A filled funnel means that the column is filtered. Rows that are hidden are not changed by <b>Correct all</b>, and Ctrl+A does not select them.</li>
@@ -153,21 +160,55 @@ footer a{margin:0 4px}
 <tr><th>Setting</th><th>What it does</th></tr>
 <tr><td>Keep a backup (.bak) of closed drawings</td><td>The file as it was stays next to the new one.</td></tr>
 <tr><td>Save open drawings after the change</td><td>Off: you check the change and save the drawing yourself, or undo it.</td></tr>
-<tr><td>Add folder also takes the folders below</td><td>A folder is added with the drawings of all folders in it.</td></tr>
-<tr><td>Show layers of external references</td><td><b>Overview</b> &gt; <b>Layers</b> lists them too. Their names start with the name of the reference: <code>SITE|C-ROAD</code>.</td></tr>
-<tr><td>Open folder, Open log folder</td><td>The places of your standards, actions and settings, and of the log files.</td></tr>
+
+<tr><td>Show layers of external references</td><td><b>Editor</b> &gt; <b>Layers</b> lists them too. Their names start with the name of the reference: <code>SITE|C-ROAD</code>.</td></tr>
+<tr><td>Open folder, Open log folder</td><td>The places of your standards, actions, collections and settings, and of the log files.</td></tr>
 </table>
 <h2 id="files">4. Drawings</h2>
+<p>The list at the left has the drawings you work on. All tabs show the drawings that are selected in it. The icons above the list, from left to right:</p>
 <table>
-<tr><th>Choice</th><th>What the tables show</th></tr>
-<tr><td>Current drawing</td><td>The drawing that is active in AutoCAD. When you go to another drawing, the tables follow.</td></tr>
-<tr><td>Files</td><td>All selected drawings of the list. Add drawings, a folder, or all open drawings; you can also drop files on the list.</td></tr>
+<tr><th>Icon</th><th>What it does</th></tr>
+<tr><td><b>+</b></td><td>opens the window <b>Add drawings</b>: see <a href="#add">below</a></td></tr>
+<tr><td>Add the current drawing</td><td>adds the drawing that is active in AutoCAD and selects it. A drawing that was never saved can be added too; it leaves the list when it is closed or gets a file name</td></tr>
+<tr><td>Trash</td><td>takes the selected drawings off the list. The files stay where they are</td></tr>
+<tr><td>Read again</td><td>reads the selected drawings once more</td></tr>
 </table>
-<p>Drawings do not have to be open. Marks in the list show which drawing is open in AutoCAD, and which one cannot be changed because it is read-only or open at a colleague. A number shows how many changes wait for a drawing.</p>
+<p>Drawings do not have to be open. Marks in the list show which drawing is open in AutoCAD, and which one <a href="#locked">cannot be changed</a> because it is read-only or open at a colleague. A number shows how many changes wait for a drawing.</p>
 <p>Each drawing can have its own standard, for example the one of its project: choose it on the tab <b>Report</b>. The list shows the standard and the number of errors of each drawing; <b>OK</b> means there are none. Click the number to see these errors in the report.</p>
-<p>The trash icon takes the selected drawings off the list. The files stay where they are.</p>
-<p><b>Open a drawing</b>: click it with the right mouse button and choose <b>Open File</b>. AutoCAD opens the drawing, or shows it when it is open already. The selection in the list stays as it is.</p>
-<p><b>Read again</b> (the round arrow above the list, under <b>Files</b>) reads the selected drawings once more, for example after you drew something or after an Undo in AutoCAD. Changes that are not applied yet stay. Under <b>Current drawing</b> there is no such button: go to another drawing in AutoCAD and back.</p>
+<p><b>Open a drawing</b>: click its name with the right mouse button and choose <b>Open File</b>. This works in the list and wherever else the name of one drawing stands, for example in the report and in the tables of the tab <b>Editor</b>. AutoCAD opens the drawing, or shows it when it is open already. The selection stays as it is.</p>
+<p>Click <b>Read again</b> (the round arrow) after you drew something or after an Undo in AutoCAD. Changes that are not applied yet stay.</p>
+<h3 id="add">Add drawings</h3>
+<p>First choose where the drawings are: <b>Local drive</b> (also a server with a drive letter or a path) or <b><a href="#projectwise">ProjectWise</a></b>. Then choose how you want to find them:</p>
+<table>
+<tr><th>Choice</th><th>What you do</th></tr>
+<tr><td>Files in a folder</td><td>Choose a folder and click <b>Find drawings</b>. Select the files you want with Ctrl or Shift.</td></tr>
+<tr><td>Whole folder</td><td>All drawings of the folder. <b>Search the folders below too</b> also takes those of all folders in it.</td></tr>
+<tr><td>List of paths</td><td>Paste full paths, for example from Excel or from an e-mail: one per line, or with a comma, semicolon or tab between them.</td></tr>
+<tr><td>List of file names</td><td>Paste file names, with or without <code>.dwg</code>, and choose the folder to search. <b>Search the folders below too</b> looks in all folders in it. When several folders have a file with this name, all of them are found.</td></tr>
+<tr><td>Open drawings</td><td>The drawings that are open in AutoCAD.</td></tr>
+</table>
+<p>The table shows what was found. <b>Note</b> says when a drawing is in the list already, or when a name or path of your list was not found. All drawings that can be added are selected except under <b>Files in a folder</b>, where you select them yourself. Click <b>Add ... drawings</b>. <b>Stop</b> ends a long search.</p>
+<p>You can also drop files and folders from Windows Explorer on the list.</p>
+<h3 id="collections">Collections</h3>
+<p>A collection is a list of drawings with a name, for example one for each project. The box above the search shows which one is open. A list that is no collection is called <b>&lt;Not saved&gt;</b>; Drawing QA always starts with it, and it is empty then.</p>
+<ul>
+<li><b>Save</b>: the disk icon saves the list. <b>&lt;Not saved&gt;</b> becomes a new collection, and you type its name. When drawings were added or taken off, the same icon saves them in the collection that is open.</li>
+<li><b>Open</b>: choose the collection in the box. Its drawings take the place of those in the list. What you had under <b>&lt;Not saved&gt;</b> is still there when you go back to it, until you close AutoCAD.</li>
+<li>The menu <b>...</b> has <b>New collection...</b>, which starts an empty one, <b>Save</b>, <b>Rename...</b>, <b>Copy...</b> and <b>Delete</b>.</li>
+<li><b>Delete</b> deletes only the collection. The files stay where they are, and the drawings stay in the list as <b>&lt;Not saved&gt;</b>.</li>
+<li>Before changes that are not applied yet would be lost, a question comes, and you can stay where you are.</li>
+<li>A collection follows its files when they get another name while it is open. A drawing that was never saved cannot be part of a collection.</li>
+</ul>
+<h3 id="projectwise">Drawings from ProjectWise</h3>
+<p>For this the ProjectWise client of Bentley (ProjectWise Explorer) has to be installed on your computer; otherwise the choice is gray. All ways to find drawings are the same as on a drive, with addresses in place of paths:</p>
+<p><code>pw:\\server:datasource\Documents\Project A\Drawings</code></p>
+<ul>
+<li><b>Browse...</b> shows the folders of ProjectWise. You can also paste an address that you copied in ProjectWise Explorer.</li>
+<li>When you are not signed in, the window of ProjectWise itself asks for your name and password. Drawing QA does not see them.</li>
+<li><b>These drawings are read-only.</b> Each one is copied to your computer (<code>%LocalAppData%\Spark\DrawingQA\ProjectWise</code>), and this copy is checked. You see the errors and can save a report, but changes are blocked. Nothing is written to ProjectWise, and nothing is checked out there. To correct a drawing, check it out in ProjectWise and add the file from your drive.</li>
+<li><b>Read again</b> gets the newest version of the selected drawings.</li>
+<li>When you take a drawing off the list, its copy is deleted, unless it is open. The document in ProjectWise stays.</li>
+</ul>
 <h3>Files that get another name</h3>
 <p>While Drawing QA is on the screen, the list follows its files. When a file gets another name in Windows Explorer or from another program, the list shows the new name after a moment. The drawing keeps its standard and the changes that wait for it. This works for many files at once too: sheets that get new numbers, or two files that swap their names, keep their own changes.</p>
 <ul>
@@ -176,7 +217,7 @@ footer a{margin:0 4px}
 <li>When the folder of the drawings gets another name, the list does not follow it. While Drawing QA is on the screen, Windows also refuses to rename or move the folders above this one, for example the folder of the project. Apply your changes first, because they do not go with the folder. Then close the palette or the window, rename the folder, add the drawings again from their new place and choose their standard.</li>
 </ul>
 <h2 id="report">5. Report</h2>
-<p><b>Standard for all</b> gives all selected drawings the same standard. In the table each drawing can have another one.</p>
+<p>Each drawing has its standard in the column <b>Standard</b> of the table. To give many drawings the same one, select their rows with Ctrl or Shift and choose it in one of them.</p>
 <p>The table shows for each drawing how many errors there are in its file name, layers, blocks and attributes, and how many layers are not used. Click a number to see only these. Click it again, or the cross with the name of the drawing above the list, to see the errors of all drawings. A line (<b>&ndash;</b>) means that the standard does not check this.</p>
 <p>The list below shows the errors of all selected drawings together, in parts: <b>File names</b>, <b>Layers</b>, <b>Blocks</b>, <b>Attributes</b> and <b>Not used</b>; <b>All</b> shows everything. For each error you see the drawing, the object, what is wrong, how it is and how it must be, and which line of the standard says so. Point at the name of a drawing to see its folder and its standard.</p>
 <p>Sorting, filters and the search work over all drawings. So you can correct the same layer in many drawings at once:</p>
@@ -187,52 +228,71 @@ footer a{margin:0 4px}
 </ol>
 <p>To see only some drawings, click the funnel in the heading <b>Drawing</b> or type a part of the file name in the search box. In a narrow window or palette the list keeps all its columns: use the scroll bar below the list to get to the others.</p>
 <ul>
-<li><b>Correct all</b>, or <b>Correct selected</b> for the lines you selected, gives layers the settings of the standard. The changes then wait in the preview. For a wrong name click <b>Edit</b> and choose the right one.</li>
+<li><b>Correct all</b>, or <b>Correct selected</b> for the lines you selected, gives layers the settings of the standard, and attributes the value of the standard when only one value is right. The changes then wait in the preview. For a wrong name click <b>Edit</b> and choose the right one.</li>
 <li><b>Edit</b>, at the left in the column <b>Now &rarr; must be</b>, gives a new name: see <a href="#newnames">New names</a>.</li>
 <li><b>Delete all unused</b> deletes the layers with nothing on them, <b>Delete selected</b> or <b>Delete</b> in a line only some of them. AutoCAD checks each layer again before it goes: a layer that a style or another program still needs stays, and the Log tab says so.</li>
-<li>A drawing that is open in AutoCAD, or open at a colleague, cannot get a new file name. The report says so; close the drawing first. Drawing QA looks again each time, you do not have to read the drawing again.</li>
+<li>A drawing that is open in your AutoCAD cannot get a new file name. The report says so. You can choose the name already; close the drawing before you apply it. You do not have to read the drawing again.</li>
+<li>The lines of a drawing that is read-only or open at a colleague have no buttons as long as <a href="#locked">it cannot be changed</a>.</li>
 <li>What is corrected but not applied yet stays in the list with the mark <b>Corrected, not applied yet</b>. A name that you gave there keeps its button <b>Edit</b>, so that you can change it again. A new name that the standard does not allow waits in the preview too, but its line stays an error.</li>
+<li>A file, layer, block or attribute whose new name was applied stays in the list with the mark <b>Renamed</b> and both names. It goes when the drawings are read again.</li>
 <li><b>Save report...</b> saves an Excel workbook (xlsx) with the errors and the drawings. You can also choose the older Excel format (xls), a web page for printing (HTML) or a plain table (CSV).</li>
 </ul>
 <p>The report follows every change in the tables and in the standards. After you changed a drawing in AutoCAD, click <b>Read again</b>.</p>
 <h3 id="newnames">New names</h3>
-<p>For one file, block or attribute <b>Edit</b> opens a window that puts the name together from its parts. Choose them from drop-down lists, for example the discipline and the floor, or type the name below. The values of the lists can be added and deleted there too. <b>Now:</b> shows the name in the drawing. <b>Use this name</b> takes the new one.</p>
-<p>For a layer, or for several names at once, a table opens with the <b>Old</b> names and the <b>New</b> ones. Select the lines in the report with Ctrl or Shift, then click <b>Edit</b> in one of them or <b>Edit selected</b> above the list.</p>
+<p>Select the lines in the report with Ctrl or Shift, then click <b>Edit</b> in one of them or <b>Edit selected</b> above the list. A table opens with the <b>Current</b> names, the names of the <b>Standard</b>, and a <b>Check</b> that says if the new name is right. Lines without a new name keep the old one.</p>
+<p>Choose a name in the list, or use the icons beside it:</p>
+<table>
+<tr><th>Icon</th><th>Layers</th><th>Blocks and attributes</th></tr>
+<tr><td><b>+</b></td><td>makes a new layer with all its settings; it is created in the drawings when you apply the changes</td><td>gives a new name that does not have to be in the standard. It stays an error in the report.</td></tr>
+<tr><td>Get from the standard</td><td>gives the name and the settings of a layer of the standard, also to a layer that is there already</td><td>gives a name of the standard; here you type the name when it is built from parts</td></tr>
+<tr><td>Add to the standard</td><td colspan="2">adds the name to the standard, so that it is no error any more</td></tr>
+<tr><td>Edit (pencil)</td><td>changes the name, color, linetype, lineweight and more</td><td>&ndash;</td></tr>
+<tr><td>Ignore</td><td colspan="2">keeps the name and does not check it any more. Click it again to check it again. The names are on the tab <b>Standards</b> under <a href="#options">Options</a>.</td></tr>
+</table>
 <ul>
-<li>Choose a name of the standard in the list, or type a new one. <b>Check</b> says if the name is right. Lines without a new name keep the old one.</li>
-<li>The same layer in several drawings is one line. It has several lines when the drawings have different standards, or when another new name waits in some of them.</li>
-<li>The pencil in a line puts the name together from its parts, in the same window as for one name. It is there when the standard has names that are built from parts.</li>
-<li>Select several layers in this table with Ctrl or Shift to give all of them the same name: what you choose or type in one line goes into all. They become one layer.</li>
-<li>The <b>+</b> at the right of a layer makes a new layer with all its settings. It is created in the drawings when you apply the preview. In each of these drawings all layers that become the new one get its settings. When you give such a layer another name in this table later, the settings are taken back too. The name of a layer that waits to be deleted is free for a new layer.</li>
-<li>The button next to the <b>+</b> adds a layer to the layer standard: then it is no error any more. This is saved at once, also when you close the table with <b>Cancel</b>. With several lines selected both buttons work for all of them.</li>
+<li>What you add to the standard or ignore is saved at once, also when you close the table with <b>Cancel</b>.</li>
+<li>A layer that you choose in the list must be in the drawings or in the standard. A layer of the standard gets the settings of the standard too.</li>
+<li>A name that another block of one of these drawings has already cannot be given. <b>Check</b> says which drawing has it. It is the same for the attributes of one block.</li>
+<li>Select several layers or attributes in this table with Ctrl or Shift: what you choose in one line goes into all of them. Layers with the same new name become one layer.</li>
+<li>The same name in several drawings is one line. It has several lines when the drawings have different standards, or when another new name waits in some of them.</li>
 <li><b>Apply</b> puts the new names into the preview. Nothing is written yet.</li>
 </ul>
-<p>You can change a new name until it is applied: click <b>Edit</b> in the line again. The window and the table start with the name that waits. Type another one; or empty the box in the table to keep the old name: then the change is taken back. In the window for one name, type the old name again.</p>
+<p>For one <b>file</b> a smaller window opens. <b>Now:</b> shows the name as it is. <b>Example</b> shows the parts of a right name and what each part can be. Type the new name below it: the example is green when the name is right and red when it is not. The report shows where it goes wrong.</p>
+<p>You can change a new name until it is applied: click <b>Edit</b> in the line again. The window starts with the name that waits. Choose another one, or go back to the old name: then the change is taken back.</p>
 <h2 id="layers">6. Layers</h2>
-<p>Open the tab <b>Overview</b> and choose <b>Layers</b>.</p>
+<p>Open the tab <b>Editor</b> and choose <b>Layers</b>.</p>
 <h3>Model space</h3>
 <p>One table with the layers of all selected drawings and all their properties. <b>Same layers in one row</b> puts layers with the same name together: a change then goes to all these drawings. Where the drawings differ the cell says <b>*Varies*</b>.</p>
 <ul>
 <li><b>Used</b> says if there is an object on the layer, in the drawing or in its blocks. A standard can turn this off.</li>
-<li><b>Apply standard</b> gives every layer of the selected drawings the settings of its line in the <a href="#standard">layer standard</a> of its drawing. It also replaces a setting that you typed before. Layers without a line stay as they are. Nothing is written before you apply the preview.</li>
+
 <li>Select several rows and change one cell: all selected rows get the value.</li>
+<li>To give layers the settings of the standard, use <b>Correct all</b> in the <a href="#report">report</a> or the step <b>Set by standard</b> of an <a href="#actions">action</a>.</li>
 <li>You can freeze the current layer of a drawing too. AutoCAD does not allow that directly, so another layer becomes current first; when no other layer is thawed, a new one is made. The preview says so.</li>
 <li>The plot style can only be set in drawings with named plot styles (STB).</li>
 </ul>
+<h3 id="copysettings">Copy settings from another layer</h3>
+<p>Select one or more rows, click them with the right mouse button and choose <b>Copy settings from...</b>. Then:</p>
+<ol>
+<li>Choose the drawing that has the layer: one of the selected drawings.</li>
+<li>Tick what to copy, for example color, linetype and lineweight. Drawing QA remembers your choice.</li>
+<li>Choose the layer and click <b>Copy settings</b>.</li>
+</ol>
+<p>All selected layers get these settings in all their drawings. They keep their names. The changes wait in the preview.</p>
 <h3 id="layernames">New names for layers</h3>
 <p>Click a cell in the column <b>Name</b> and type a name, or open its list. The list has the layers of the selected drawings; what you type searches it. Above the names there are two more choices:</p>
 <ul>
 <li><b>Create new layer...</b> makes a new layer with all its settings. The layer of this row becomes the new one.</li>
-<li><b>Get from standard...</b> shows the layers of the layer standard with their settings. Search for one, or type the name when it is built from parts, and click <b>Use this layer</b>. The layer gets the name and the settings of the standard.</li>
+<li><b>Get from standard...</b> shows the layers of the layer name standard with their settings. Search for one, or type the name when it is built from parts, and click <b>Use this layer</b>. The layer gets the name and the settings of the standard.</li>
 </ul>
 <p>When you choose or type the name of a layer that the drawing has already, the two become one: the objects go to that layer, and the old one is deleted. When something else in the drawing still uses the old layer, for example a style, it stays without these objects. The preview says what happens.</p>
-<p>It can be that the chosen layer does not look the same in all drawings. Then you say first what is right: the window <b>Settings of the layer</b> opens. <b>Take all from</b> takes the settings of one drawing or of the layer standard, or you choose each setting. <b>Use these settings</b> puts them into the preview. Until you have chosen, a bar above the table with the button <b>Choose settings...</b> reminds you, and the changes cannot be applied.</p>
+<p>It can be that the chosen layer does not look the same in all drawings. Then you say first what is right: the window <b>Settings of the layer</b> opens. <b>Take all from</b> takes the settings of one drawing or of the layer name standard, or you choose each setting. <b>Use these settings</b> puts them into the preview. Until you have chosen, a bar above the table with the button <b>Choose settings...</b> reminds you, and the changes cannot be applied.</p>
 <p>The layers <b>0</b> and <b>Defpoints</b> and layers of external references cannot be renamed.</p>
 <h3 id="layouts">Layouts</h3>
 <p>Choose a drawing, a layout and a viewport (or all viewports). The table shows what the viewport changes on each layer. An empty value means <b>As the layer</b>: the viewport shows the color, linetype or lineweight of the layer itself.</p>
-<p>The picture on the right shows the viewport with your changes, before they are applied. The button <b>Hide preview</b> gives the table more room, <b>Show preview</b> brings the picture back. Turn the wheel to zoom, drag to move, double-click to see everything, and click a line to find its layer in the table.</p>
+
 <h2 id="attributes">7. Attributes</h2>
-<p>Open the tab <b>Overview</b> and choose <b>Attributes</b>.</p>
+<p>Open the tab <b>Editor</b> and choose <b>Attributes</b>.</p>
 <p>All attributes of all selected drawings in one table. When the attribute belongs to a block, the column <b>Block</b> shows the real name of the block (also of dynamic blocks); the others say <b>Without a block</b>.</p>
 <table>
 <tr><th>Column</th><th>A new value</th></tr>
@@ -240,38 +300,57 @@ footer a{margin:0 4px}
 <tr><td>Attribute</td><td>renames the attribute, in the block and in all its references. The name has no spaces and is always in capital letters; AutoCAD wants it so.</td></tr>
 <tr><td>Value</td><td>changes the value here</td></tr>
 <tr><td>X, Y</td><td>moves the block with all its attributes, or the attribute without a block. The numbers are world coordinates in the units of the drawing; a block inside another block cannot be moved here.</td></tr>
-<tr><td>Default value</td><td>is what the next inserted block gets</td></tr>
 </table>
 <ul>
 <li>The list above the table shows all attributes, those without a block, or those of one block. <b>Blocks without attributes</b> lists the blocks that have none, so that you can rename and move them too.</li>
 <li><b>Same attributes in one row</b> puts the same attribute of the same block together. A new value then goes to all of them, in all selected drawings.</li>
-<li>To give many drawings the same names and values again and again, make an <a href="#actions">action</a>.</li>
+<li>To give many drawings the same names and values again and again, make an <a href="#actions">action</a>. The step <b>Set value</b> also changes the value that the next inserted block gets, and the value of constant attributes.</li>
 <li>An attribute with several lines shows <code>\P</code> for each line break and the codes of its format (bold, color). Leave them where they are, or the format is lost.</li>
 <li>AutoCAD shows the name of an attribute without a block in the drawing, not its value.</li>
 </ul>
 <h2 id="standards">8. Standards</h2>
-<p>A standard says how the layers of a drawing are named and look, and how files, blocks and attributes are named. Make one for each project or client; add, rename, copy and delete them at the left of the tab <b>Standards</b>. Which drawing has which standard is chosen on the tab <b>Report</b>.</p>
+<p>A standard says how the layers of a drawing are named and look, how files, blocks and attributes are named, and which values attributes can have. Make one for each project or client; add, rename, copy and delete them at the left of the tab <b>Standards</b>. Which drawing has which standard is chosen on the tab <b>Report</b>.</p>
 <table>
 <tr><th>Part</th><th>What it does</th></tr>
-<tr><td>Layer standard</td><td>Which names layers can have, and how these layers look (see <a href="#standard">Layer standard</a>)</td></tr>
-<tr><td>File names, Block names, Attribute names</td><td>How these names are built (see <a href="#names">Names</a>)</td></tr>
-<tr><td>Options</td><td>Show if a layer is used; if layers that are not in the layer standard are errors; names that need no check</td></tr>
+<tr><td>Layer name standard</td><td>Which names layers can have, and how these layers look (see <a href="#standard">Layer name standard</a>)</td></tr>
+<tr><td>File name standard</td><td>How the names of files are built (see <a href="#names">Names</a>)</td></tr>
+<tr><td>Block name standard</td><td>Which names blocks can have (see <a href="#names">Names</a>)</td></tr>
+<tr><td>Attribute name standard</td><td>Which attributes a block must have (see <a href="#attributenames">Attribute name standard</a>)</td></tr>
+<tr><td>Attribute value standard</td><td>Which values attributes can have (see <a href="#attributevalues">Attribute value standard</a>)</td></tr>
+<tr><td>Options</td><td>Show if a layer is used; if layers that are not in the layer name standard are errors; ignore names of blocks and attributes that are not in the standard; show duplicate file names; names that need no check</td></tr>
 </table>
 <p>The <b>Export</b> icon under the list saves one standard or all of them in a JSON file for your colleagues, the <b>Import</b> icon reads such a file. When you have the standard already, you choose whether to replace it or to keep both.</p>
 <h3 id="options">Options</h3>
-<p><b>Show if a layer is used</b>: <b>Overview</b> &gt; <b>Layers</b> gets the column <b>Used</b>, and the report lists layers without objects.</p>
-<p><b>Layers that are not in the layer standard are errors</b>:</p>
+<p><b>Show if a layer is used</b>: <b>Editor</b> &gt; <b>Layers</b> gets the column <b>Used</b>, and the report lists layers without objects.</p>
+<p><b>Layers that are not in the layer name standard are errors</b>:</p>
 <ul>
-<li><b>On</b>: a layer that is not in the layer standard is an error. The names in the list below, the layers <b>0</b> and <b>Defpoints</b> and layers of external references are never errors. Leave it on when the drawings must contain only layers of the standard. While the layer standard is empty, this setting does nothing.</li>
+<li><b>On</b>: a layer that is not in the layer name standard is an error. The names in the list below, the layers <b>0</b> and <b>Defpoints</b> and layers of external references are never errors. Leave it on when the drawings must contain only layers of the standard. While the layer name standard is empty, this setting does nothing.</li>
 <li><b>Off</b>: other layers are allowed. Only the settings of layers that are in the standard are checked, for example their color.</li>
 </ul>
-<p><b>Layers that need no check of their name</b> and <b>Blocks that need no check of their name</b> are two lists of names. The report also leaves the layers of the first list out of <b>Not used</b>.</p>
+<p><b>Ignore block names which are not in the standard</b>:</p>
+<ul>
+<li><b>On</b>: only the names of the block name standard are checked. When a drawing does not have one of these blocks, for example <b>TITLEBLOCK</b>, it is an error. Blocks with other names are not in the report. For a line that is built from parts, one block with such a name is enough.</li>
+<li><b>Off</b>: a block with another name is an error too, except the names in the list <b>Blocks that need no check of their name</b>.</li>
+</ul>
+<p><b>Ignore attribute names which are not in the standard</b>:</p>
+<ul>
+<li><b>On</b>: only the attributes of the attribute name standard are checked. When a block does not have one of its attributes, it is an error. Other attributes are not in the report.</li>
+<li><b>Off</b>: an attribute with another name is an error too, except the names in the list <b>Attributes that need no check of their name</b>.</li>
+</ul>
+<p>Block definitions of the drawing count, also when the block is not inserted. Blocks of external references do not count. To correct a missing block, insert it in AutoCAD, or copy it from another drawing with an <a href="#actions">action</a>.</p>
+<p><b>Show duplicate file names</b>: the report lists drawings that have the same file name, usually in different folders. All drawings in the list on the left are compared, also the ones that are not selected. Upper and lower case do not matter. The line in the report says where the other files are. Click <b>Edit</b> to give one of them another name.</p>
+<p><b>Compare names with the extension</b>:</p>
+<ul>
+<li><b>On</b>: only files with the same extension are duplicates. <b>A-101.dwg</b> and <b>A-101.pdf</b> are not.</li>
+<li><b>Off</b>: only the name counts. The other files in the folders of the drawings are compared too, so <b>A-101.pdf</b> is a duplicate of <b>A-101.dwg</b>. Files that AutoCAD makes itself (.bak, .dwl, .sv$) do not count. After a change of these other files click <b>Read again</b>.</li>
+</ul>
+<p><b>Layers that need no check of their name</b> is a list of names; there is one for blocks and one for attributes too. The icon <b>Ignore</b> in the window for <a href="#newnames">new names</a> also fills these lists. The report leaves the layers of the first list out of <b>Not used</b>.</p>
 <ul>
 <li>To add a name, type it in the box, or click the arrow in the box and choose one: the names of the selected drawings are there. Then press Enter or click <b>Add</b>. With commas between them you can add several names at once.</li>
 <li>The cross at the right of a name takes it off the list.</li>
 <li>To take several names off, select them with Ctrl or Shift. Then click the cross of one of them, or press Del.</li>
 </ul>
-<h2 id="standard">9. Layer standard</h2>
+<h2 id="standard">9. Layer name standard</h2>
 <p>Each line is a name and what a layer with this name must have: color, linetype, lineweight and more. What is empty is not checked. A line without settings only allows the name. A new line checks everything: a white layer that is on and plots, without a description. Take the tick away from what does not matter.</p>
 <h3>One name, or built from parts</h3>
 <p><b>One name</b> is exactly this layer, for example <code>A-WALL</code>. <b>Built from parts</b> stands for many layers: put the name together from left to right. The <b>+</b> icon adds a part; then choose what it is.</p>
@@ -288,14 +367,38 @@ footer a{margin:0 4px}
 <p><b>From name...</b> makes the parts for you: type a name that is right and click <b>Apply</b>. <b>Try a name</b> shows if a name fits and where it goes wrong, and how many layers of the drawings fit.</p>
 <ul>
 <li>A layer gets the settings of its line. One exact name goes before names that are built; among these the first line that fits counts.</li>
-<li>With <b>Layers that are not in the layer standard are errors</b> (<a href="#options">Options</a>) every layer whose name fits no line is an error.</li>
+<li>With <b>Layers that are not in the layer name standard are errors</b> (<a href="#options">Options</a>) every layer whose name fits no line is an error.</li>
 <li><b>Take layers from a drawing...</b> shows the layers of a drawing of the list. Select the ones you want and add them: their color, linetype, lineweight, transparency, plot and description come along.</li>
-<li>The settings get into the drawings with <b>Correct all</b> in the <a href="#report">report</a>, with <b>Apply standard</b> in <a href="#layers">Layers</a>, or with an <a href="#actionlayers">action</a>.</li>
+<li>The settings get into the drawings with <b>Correct all</b> in the <a href="#report">report</a>, or with the step <b>Set by standard</b> of an <a href="#actions">action</a>.</li>
 </ul>
-<h2 id="names">10. Names of files, blocks and attributes</h2>
-<p>File names, block names and the names of attributes are checked with naming rules, built from the same parts as in the <a href="#standard">layer standard</a>.</p>
+<h2 id="names">10. Names of files and blocks, names and values of attributes</h2>
+<h3>Block name standard</h3>
+<p>It works like the <a href="#standard">layer name standard</a>, but without settings. Each line is one name, for example <code>SPK-DOOR</code>, or a name built from parts. Capital and small letters make no difference for <b>One name</b>. While the list is empty, these names are not checked.</p>
+<ul>
+<li><b>New block name...</b> adds a line.</li>
+<li><b>Take block names from a drawing...</b> shows the names of a drawing that is right. Select the ones you want and add them.</li>
+<li><b>From file...</b> in the window of a block name lets you choose a file and one of the blocks that are used in it, and takes its name.</li>
+</ul>
+<h3 id="attributenames">Attribute name standard</h3>
+<p>Each line says which block must have which attribute, for example the block <code>TITLEBLOCK</code> the attribute <code>PROJECT_NO</code>. When a drawing has the block but the block does not have the attribute, it is an error. A drawing without the block is right here; the block name standard checks that.</p>
+<ul>
+<li><b>New attribute name...</b> adds a line. Choose the <b>Block that must have the attribute</b>: the list has the names of the block name standard, and <b>From file...</b> takes a block of a file. Then type the name of the attribute, or build it from parts.</li>
+<li><b>From block in file...</b> in this window takes the block and the name of one of its attributes from a file.</li>
+<li><b>Add attributes from block...</b> above the list makes many lines at once: choose a file and a block, and each of its attributes becomes a line.</li>
+<li><b>Take attribute names from a drawing...</b> shows all attributes of a drawing that is right, with their blocks.</li>
+<li>In a standard from an earlier version a line can be without a block. It is then for the attributes of every block.</li>
+</ul>
+<h3 id="attributevalues">Attribute value standard</h3>
+<p>Each line says which value an attribute of a block must have: one exact value, for example <code>For approval</code>, or a value built from parts, for example <code>ISSUE</code> and a number with 2 digits. Several lines for the same attribute mean that each of these values is right. Attributes without a line are not checked. Capital and small letters must be the same as in the standard.</p>
+<ul>
+<li><b>New attribute value...</b> adds a line: choose the block and the attribute, then type the value or build it from parts. <b>From block in file...</b> takes all three from a file.</li>
+<li><b>Add attribute values from block...</b> above the list takes the values of a block in a file. Attributes that have the same value everywhere in the file are selected at first; choose the others with Ctrl or Shift.</li>
+<li>A wrong value is an error under <b>Attributes</b> in the report. When only one value is right, <b>Correct all</b> and <b>Correct selected</b> write it.</li>
+</ul>
+<h3>File name standard</h3>
+<p>File names are checked with rules, built from the same parts as in the layer name standard.</p>
 <p>Example for <code>ARC_K01_H1_E00_N100</code>: one of ARC, STR, MEP + "_K" + number from 01 to 20 + "_H" + 1 digit + ...</p>
-<p>There can be several rules for the same kind of name. A name is right when it fits one of them. Capital and small letters are different here: <code>arc</code> does not fit <code>ARC</code>. For a wrong name the report says where it goes wrong: <i>Expected 2 digits after "ARC_K"; found "1_H1".</i></p>
+<p>There can be several rules. A file name is right when it fits one of them. Capital and small letters are different here: <code>arc</code> does not fit <code>ARC</code>. For a wrong name the report says where it goes wrong: <i>Expected 2 digits after "ARC_K"; found "1_H1".</i></p>
 <p>A new file name is a change like every other: click <b>Edit</b> in the report, look at the preview, apply. Only closed drawings can be renamed. Drawings that use the file as an external reference have to be pointed to the new name.</p>
 <h2 id="actions">11. Actions</h2>
 <p>An action is a list of steps that you can run on many drawings at once. Each step changes one thing. Make an action once, for example for the drawings of a partner, and run it again each time new drawings come.</p>
@@ -303,20 +406,21 @@ footer a{margin:0 4px}
 <li>Click <b>New...</b> at the left of the tab <b>Actions</b> and give the action a name. The first step is there already.</li>
 <li>Choose the <b>Object type</b> and the <b>Action</b> of the step, then fill in the other cells of the row. <b>Add step</b> adds the next one.</li>
 <li>Select the drawings at the left. Steps that need a layer of the standard also need a standard for these drawings: choose it on the tab <b>Report</b>.</li>
-<li>Look at the last column, <b>In the selected drawings</b>. It says what each step finds there, for example <i>12 blocks in 3 drawings</i>. Red text says what is missing; such a step is left out.</li>
-<li>Click <b>Run on 3 drawings</b>. The <a href="#preview">preview</a> opens with every change of every drawing. Nothing is written before you apply it there.</li>
+<li>Look at the last column, <b>Found in selected drawings</b>. It says what each step finds and in how many of the selected drawings, for example <i>12 blocks in 3 of 26 drawings</i>. Red text says what is missing; such a step is left out.</li>
+<li>Click <b>Run on 3 drawings</b>. The button counts only the drawings in which something was found; nothing is written to the others. The <a href="#preview">preview</a> opens with every change of every drawing. Nothing is written before you apply it there.</li>
 </ol>
 <p>The steps run from top to bottom, and each one sees what the steps above have changed. So a step can use a name that a step above it gives.</p>
 <ul>
+<li><b>Copy</b>: the list <b>Space</b> has only the spaces of the source file in which the block stands. When you choose another block or another file, the space follows.</li>
 <li>The table shows only the columns that your steps need. A cell with hatching is not needed by this step, and a gray cell is only to read. Gray slanted words such as <i>Choose...</i> or <i>All blocks</i> mean that nothing is filled in yet.</li>
 <li>Select several steps to give all of them the same action at once. Steps of another object type stay as they are.</li>
 <li>The keyboard is enough: in a list type the first letters, <kbd>Tab</kbd> goes to the next cell, and <kbd>Enter</kbd> to the next one that is still missing. When a new step is complete, press <kbd>Enter</kbd> once more to add the next step.</li>
 <li>You have the old and the new names in Excel? First choose the <b>Object type</b> and the <b>Action</b> of a step. Copy both columns in Excel, click the cell <b>Old</b> and press <kbd>Ctrl</kbd>+<kbd>V</kbd>: each line becomes a step. When the cell is open for typing, press <kbd>Esc</kbd> before you paste.</li>
 <li>The icons next to <b>Add step</b> copy, delete and move the selected steps. Take the tick in <b>On</b> away to leave a step out for now.</li>
-<li>Under the list of actions you rename, copy and delete an action. When you delete one, its changes that are not applied yet are forgotten too. <b>Export</b> saves one action or all of them in a JSON file for your colleagues, <b>Import</b> reads such a file.</li>
+<li>Under the list of actions are the icons to run, rename, copy and delete. Select several actions with Ctrl or Shift: <b>Run</b> then runs all of them one after the other, from top to bottom, and one preview shows the changes of all. Copy and delete work for all selected actions too. When you delete one, its changes that are not applied yet are forgotten. <b>Export</b> saves the selected actions or all of them in a JSON file for your colleagues, <b>Import</b> reads such a file.</li>
 <li>You can run an action again. What it wanted before and what is not applied yet is replaced. In the preview the column <b>From</b> shows the name of the action.</li>
 </ul>
-<h3 id="steps">The seven kinds of steps</h3>
+<h3 id="steps">The eight kinds of steps</h3>
 <table class="steps">
 <tr><th>Object type</th><th>Action</th><th>What you choose</th><th>What it does</th></tr>
 <tr><td>Block Reference</td><td>Change layer</td><td><b>Block</b> (empty: all blocks), <b>New</b>: a layer of the standard</td><td>All these blocks in the model and in the layouts go to the layer. Their attributes keep their own layers. Blocks inside other blocks stay as they are.</td></tr>
@@ -326,6 +430,7 @@ footer a{margin:0 4px}
 <tr><td>Attribute</td><td>Set value</td><td><b>Block</b> and <b>Attribute</b> (empty: all), <b>New</b> value</td><td>The attribute gets this value everywhere, and the next inserted block gets it too.</td></tr>
 <tr><td>Attribute</td><td>Replace value</td><td><b>Block</b> and <b>Attribute</b> (empty: all), <b>Old</b> and <b>New</b> value</td><td>Only attributes with the old value get the new one. The whole value has to fit: <code>A</code> does not fit <i>Rev A</i>, but <code>*A</code> does. When <b>Old</b> is empty, only empty attributes get the value.</td></tr>
 <tr><td>Layer</td><td>Replace layer</td><td><b>Old</b> layer, <b>New</b>: a layer of the standard</td><td>The old layer becomes the new one, with the settings of the standard: see <a href="#actionlayers">Layers in an action</a>.</td></tr>
+<tr><td>Layer</td><td>Set by standard</td><td><b>Layer</b> (empty: all layers)</td><td>Layers that do not look as the standard of the drawing says get its color, linetype, lineweight, plot style and so on. They keep their names. Layers that are not in the standard stay as they are.</td></tr>
 </table>
 <p>With <b>Block</b> empty, the steps for attributes also change attributes without a block. A new value can have placeholders:</p>
 <table>
@@ -346,10 +451,12 @@ footer a{margin:0 4px}
 <tr><td>Old, New (value)</td><td><code>Rev *</code>, <code>Revision *</code></td><td>Rev A becomes Revision A, Rev B becomes Revision B</td></tr>
 </table>
 <h3 id="actionlayers">Layers in an action</h3>
-<p>The new layer is always a layer of the <a href="#standard">layer standard</a> of the drawing. The list in <b>New</b> has the exact names of the standards of the selected drawings. For a name that is built from parts click <b>Get from standard...</b> above the list, or type it. A layer that the standard of a drawing does not have is never made: the objects stay where they are, and the last column names the missing layer. This is also so for every name that comes out of a <code>*</code>. When the column says <i>2 drawings have no standard</i>, choose a standard for these drawings on the tab <b>Report</b>.</p>
+<p>The new layer is a layer of the <a href="#standard">layer name standard</a> of the drawing, or one that you make in the step. The list in <b>New</b> has the exact names of the standards of the selected drawings. For a name that is built from parts click <b>Get from standard...</b> above the list, or type it.</p>
+<p><b>Create new layer...</b> above the list makes a layer that is not in the standard: give it a name and its settings. The step keeps them, and the tip of the cell shows them. Click it again to change them.</p>
+<p>A name that you only type, and that the standard of a drawing does not have, is never made into a layer: the objects stay where they are, and the last column names the missing layer. This is also so for every name that comes out of a <code>*</code>. When the column says <i>2 drawings have no standard</i>, choose a standard for these drawings on the tab <b>Report</b>.</p>
 <ul>
-<li><b>The drawing does not have the new layer</b>: it is made, with the settings of the standard.</li>
-<li><b>The drawing has the new layer already</b>: the objects go to it, and it gets the settings of the standard. Before the action runs, a question names these layers and the number of drawings, and you can cancel.</li>
+<li><b>The drawing does not have the new layer</b>: it is made, with the settings of the standard, or those of the layer that you made in the step.</li>
+<li><b>The drawing has the new layer already</b>: the objects go to it, and it gets these settings too. Before the action runs, a question names these layers and the number of drawings, and you can cancel.</li>
 <li><b>The old layer</b> is gone after <b>Replace layer</b>. When something else in the drawing still uses it, for example a style, it stays without these objects. <b>Change layer</b> moves only the blocks and leaves the old layer alone.</li>
 <li>The layers <b>0</b> and <b>Defpoints</b> and layers of external references are never replaced.</li>
 </ul>
@@ -409,7 +516,7 @@ Steps 3 to 5 use the name that step 2 gives the block. If you only want to repla
 <h3 id="examplevalue">Example: a value in all title blocks</h3>
 <p>The attribute <code>STATUS</code> of the title block <code>TITLE-A1</code> becomes <i>For approval</i>, in all layouts of all selected drawings.</p>
 <ul>
-<li><b>Only once</b>: on <b>Overview</b> &gt; <b>Attributes</b> choose the title block in the list above the table and turn on <b>Same attributes in one row</b>. Type the value in the row of <code>STATUS</code>.</li>
+<li><b>Only once</b>: on <b>Editor</b> &gt; <b>Attributes</b> choose the title block in the list above the table and turn on <b>Same attributes in one row</b>. Type the value in the row of <code>STATUS</code>.</li>
 <li><b>Again and again</b>: make an action with the step <b>Attribute</b>, <b>Set value</b>. <b>Block</b> is <code>TITLE-A1</code>, <b>Attribute</b> is <code>STATUS</code> and <b>New</b> is <i>For approval</i>. Click <b>Run on 30 drawings</b>. The next inserted title block gets this value too.</li>
 </ul>
 <p>Then look at the preview and click <b>Apply all</b>. To change only one value into another one, use <b>Replace value</b>.</p>
@@ -424,6 +531,7 @@ Steps 3 to 5 use the name that step 2 gives the block. If you only want to repla
 <li><b>Apply all</b> writes every change that can be written. With a filter or a search the button is called <b>Apply shown</b> and writes only what the list shows.</li>
 <li>A few lines are left out until you select them and click <b>Apply selected</b>; their note says why. For example, in the table of <a href="#newnames">new names</a> you gave one layer the name of another existing layer. Other layers that become one are written; the preview marks their lines.</li>
 <li><b>Apply selected</b> writes only the lines you selected. The others stay in the preview.</li>
+<li><b>Apply</b>, beside <b>Preview</b>, writes everything at once without this window. When something cannot be written or needs your choice, the preview opens instead and says why.</li>
 <li>Some lines need another one. A new layer has its own line, and a block that goes to this layer needs it: select both. Without it the block stays on its layer, and the Log tab says why.</li>
 <li>When a message after <b>Apply</b> says that objects were deleted in an open drawing, this drawing was not saved. Use Undo in AutoCAD.</li>
 <li><b>Open drawings</b>: <b>Undo</b> in AutoCAD takes all changes back. Most drawings need one step. With Civil 3D objects it can be more than one, because Civil 3D updates its own objects after the change: click Undo until the changes are gone. After that click <b>Read again</b> (see <a href="#files">Drawings</a>) to see the drawing as it is now. The drawing is not saved, unless you choose <b>Save open drawings after the change</b>.</li>
@@ -433,7 +541,7 @@ Steps 3 to 5 use the name that step 2 gives the block. If you only want to repla
 </ul>
 <h2 id="log">13. Log</h2>
 <p>The tab <b>Log</b> shows what was read, which actions ran and what failed. It also has every value that was written, the old and the new one. The newest line is at the top. The same is in a file in <code>%LocalAppData%\Spark\Logs</code> (<code>DrawingQA_*.log</code>). It stays on your computer.</p>
-<p>Standards, actions and settings are in <code>%AppData%\Spark\DrawingQA</code>.</p>
+<p>Standards, actions, collections and settings are in <code>%AppData%\Spark\DrawingQA</code>.</p>
 <h2 id="subscription">14. Subscription</h2>
 <p>Spark Drawing QA is a subscription, monthly or yearly, sold on its page in the Autodesk store (Autodesk Design and Make Marketplace) and paid with PayPal. The prices are shown there. Both plans have the same functions, and the subscription renews until you cancel it. The store offers a 30-day trial, which ends by itself and does not become a paid subscription.</p>
 <h3>Try it first: 30 days free</h3>
@@ -452,7 +560,7 @@ Steps 3 to 5 use the name that step 2 gives the block. If you only want to repla
 <tr><td>No connection after a successful check</td><td>Everything for 14 days after the last successful check.</td></tr>
 <tr><td>Otherwise: not signed in, no subscription, or it cannot be checked</td><td><b>View only</b>. A banner shows the reason.</td></tr>
 </table>
-<p><b>View only</b> means: you can read drawings, apply a standard, run an action up to the preview, and see the report. You cannot write changes into drawings or save reports. Nothing in your drawings is changed or removed because a subscription ended.</p>
+<p><b>View only</b> means: you can read drawings, keep standards and collections, run an action up to the preview, and see the report. You cannot write changes into drawings or save reports. Nothing in your drawings is changed or removed because a subscription ended.</p>
 <h3 id="seats">Cancel, several users, new employee</h3>
 <ul>
 <li><b>Cancel</b> before the next payment: in the store open <em>My products</em>, the page of Spark Drawing QA, <em>Manage subscription</em> (it leads to PayPal), or cancel in your PayPal account. Everything works until the end of the month or year you paid for. Uninstalling the app does not cancel.</li>
@@ -463,8 +571,16 @@ Steps 3 to 5 use the name that step 2 gives the block. If you only want to repla
 <h3>Firewall and proxy</h3>
 <p>Allow HTTPS to <code>apps.autodesk.com</code>. The app sends your Autodesk user id and the number of the app, no drawing data (see the <a href="PrivacyPolicy.html">Privacy Policy</a>).</p>
 <h2 id="questions">15. Questions</h2>
-<h4>A drawing has a lock in the list.</h4>
-<p>The file is read-only, or it is open in another AutoCAD. The tooltip says which. You can read it, but its changes are blocked.</p>
+<h4 id="locked">A drawing has a lock in the list.</h4>
+<p>The drawing cannot be changed now, for example because the file is read-only, or because it is open at a colleague or in another program. The tooltip says why. You can still look at it:</p>
+<ul>
+<li>Its cells on <b>Editor</b> are gray with hatching, and its lines in the report have no buttons. When you want to edit such a cell, the reason is at the bottom of the window.</li>
+<li>When one row stands for several drawings, a new value goes only to those that can be changed. The tooltip says how many cannot, and why.</li>
+<li>Changes for many drawings at once, such as an action, are still planned for it. The preview shows them as blocked, with the reason.</li>
+<li>Changes that wait for it stay. You can take them back.</li>
+</ul>
+<p>You do not have to read the drawing again. While Drawing QA is on the screen, it checks about every 10 seconds whether the file is free, and also when you try to edit a locked cell. Then the cells can be edited again. When somebody saved the drawing in the meantime, you see the new values. Only the lock of a drawing with a password and of a drawing from <a href="#projectwise">ProjectWise</a> stays.</p>
+<p>When a colleague opens a drawing that you have in the list already, its cells can still be edited. The preview then says that the changes are blocked, and from then on the drawing has a lock too.</p>
 <h4>The drawing is in a newer version.</h4>
 <p>An older AutoCAD cannot read it. Use the AutoCAD version the drawing was saved with, or a newer one.</p>
 <h4>Can I use it for Civil 3D drawings?</h4>
