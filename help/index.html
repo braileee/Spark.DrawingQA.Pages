@@ -82,7 +82,7 @@ footer a{margin:0 4px}
 <li><a href="#attributes">7. Attributes</a></li>
 <li><a href="#standards">8. Standards</a>
 <ol><li><a href="#options">Options</a></li></ol></li>
-<li><a href="#standard">9. Layer name standard</a></li>
+<li><a href="#standard">9. Layer setting standard</a></li>
 <li><a href="#names">10. Names of files and blocks, names and values of attributes</a>
 <ol><li><a href="#attributenames">Attribute name standard</a></li>
 <li><a href="#attributevalues">Attribute value standard</a></li></ol></li>
@@ -126,7 +126,7 @@ footer a{margin:0 4px}
 <h2 id="quick">3. Getting started</h2>
 <ol>
 <li>Start <b>Drawing QA</b>. The list of drawings at the left is empty at first. Click <b>+</b> above it to <a href="#add">add drawings</a>, or the icon beside it to add the drawing that is open in front of you. The tabs show the drawings that are selected in the list: click one, or select several with Ctrl or Shift.</li>
-<li>Choose the tab <b>Standards</b>. Click the <b>Import</b> icon to take the standard of a colleague, or make one: <b>Take layers from a drawing...</b> fills the layer name standard from a drawing that is right.</li>
+<li>Choose the tab <b>Standards</b>. Click the <b>Import</b> icon to take the standard of a colleague, or make one: <b>Take layers from a drawing...</b> fills the layer setting standard from a drawing that is right.</li>
 <li>Go to the tab <b>Report</b> and choose the standard of each drawing in the table. For several drawings at once, select their rows with Ctrl or Shift and choose it in one of them.</li>
 <li>The list below shows the errors of all these drawings. Click <b>Correct all</b>, or select the errors to correct and click <b>Correct selected</b>.</li>
 <li>Change what you like on the tab <b>Editor</b>, which has <b>Layers</b> and <b>Attributes</b>: click a cell and type. Changed cells have another color; the tooltip shows the value before.</li>
@@ -194,8 +194,9 @@ footer a{margin:0 4px}
 <ul>
 <li><b>Save</b>: the disk icon saves the list. <b>&lt;Not saved&gt;</b> becomes a new collection, and you type its name. When drawings were added or taken off, the same icon saves them in the collection that is open.</li>
 <li><b>Open</b>: choose the collection in the box. Its drawings take the place of those in the list. What you had under <b>&lt;Not saved&gt;</b> is still there when you go back to it, until you close AutoCAD.</li>
+<li>Drawings that were read stay in the memory. When you go back to a collection, only files that changed meanwhile and drawings that are open in AutoCAD are read again. <b>Read again</b> always reads the files.</li>
 <li>The menu <b>...</b> has <b>New collection...</b>, which starts an empty one, <b>Save</b>, <b>Rename...</b>, <b>Copy...</b> and <b>Delete</b>.</li>
-<li><b>Delete</b> deletes only the collection. The files stay where they are, and the drawings stay in the list as <b>&lt;Not saved&gt;</b>.</li>
+<li><b>Delete</b> deletes only the collection. The files stay where they are. The list shows the drawings of <b>&lt;Not saved&gt;</b> again. When it had none, the drawings of the deleted collection stay in the list as <b>&lt;Not saved&gt;</b>.</li>
 <li>Before changes that are not applied yet would be lost, a question comes, and you can stay where you are.</li>
 <li>A collection follows its files when they get another name while it is open. A drawing that was never saved cannot be part of a collection.</li>
 </ul>
@@ -228,36 +229,41 @@ footer a{margin:0 4px}
 </ol>
 <p>To see only some drawings, click the funnel in the heading <b>Drawing</b> or type a part of the file name in the search box. In a narrow window or palette the list keeps all its columns: use the scroll bar below the list to get to the others.</p>
 <ul>
-<li><b>Correct all</b>, or <b>Correct selected</b> for the lines you selected, gives layers the settings of the standard, and attributes the value of the standard when only one value is right. The changes then wait in the preview. For a wrong name click <b>Edit</b> and choose the right one.</li>
-<li><b>Edit</b>, at the left in the column <b>Now &rarr; must be</b>, gives a new name: see <a href="#newnames">New names</a>.</li>
+<li><b>Correct all</b>, or <b>Correct selected</b> for the lines you selected, gives layers the settings of the standard, and attributes the value of the standard when only one value is right. The changes then wait in the preview. For a wrong name click <b>Edit</b> and give the right one.</li>
+<li><b>Edit</b>, at the left in the column <b>Now &rarr; must be</b>, gives a new name, or changes a layer with wrong settings: see <a href="#newnames">New names</a>.</li>
 <li><b>Delete all unused</b> deletes the layers with nothing on them, <b>Delete selected</b> or <b>Delete</b> in a line only some of them. AutoCAD checks each layer again before it goes: a layer that a style or another program still needs stays, and the Log tab says so.</li>
 <li>A drawing that is open in your AutoCAD cannot get a new file name. The report says so. You can choose the name already; close the drawing before you apply it. You do not have to read the drawing again.</li>
 <li>The lines of a drawing that is read-only or open at a colleague have no buttons as long as <a href="#locked">it cannot be changed</a>.</li>
 <li>What is corrected but not applied yet stays in the list with the mark <b>Corrected, not applied yet</b>. A name that you gave there keeps its button <b>Edit</b>, so that you can change it again. A new name that the standard does not allow waits in the preview too, but its line stays an error.</li>
-<li>A file, layer, block or attribute whose new name was applied stays in the list with the mark <b>Renamed</b> and both names. It goes when the drawings are read again.</li>
+<li>What was corrected and applied is no error any more and leaves the list. To see these names, choose <b>Corrected and applied</b> in the box above the list: each has the mark <b>Renamed</b>, the old and the new name. They go when the drawings are read again.</li>
 <li><b>Save report...</b> saves an Excel workbook (xlsx) with the errors and the drawings. You can also choose the older Excel format (xls), a web page for printing (HTML) or a plain table (CSV).</li>
 </ul>
 <p>The report follows every change in the tables and in the standards. After you changed a drawing in AutoCAD, click <b>Read again</b>.</p>
 <h3 id="newnames">New names</h3>
-<p>Select the lines in the report with Ctrl or Shift, then click <b>Edit</b> in one of them or <b>Edit selected</b> above the list. A table opens with the <b>Current</b> names, the names of the <b>Standard</b>, and a <b>Check</b> that says if the new name is right. Lines without a new name keep the old one.</p>
-<p>Choose a name in the list, or use the icons beside it:</p>
+<p>Select the lines in the report with Ctrl or Shift, then click <b>Edit</b> in one of them or <b>Edit selected</b> above the list. A table opens with the <b>Current</b> names, the new ones under <b>Standard</b>, and a <b>Status</b> that says what happens, for example "Layer WALL is replaced by layer A-WALL from the standard." Lines without a new name keep the old one.</p>
+<p>Give the new name with the icons at the right of the line:</p>
 <table>
 <tr><th>Icon</th><th>Layers</th><th>Blocks and attributes</th></tr>
 <tr><td><b>+</b></td><td>makes a new layer with all its settings; it is created in the drawings when you apply the changes</td><td>gives a new name that does not have to be in the standard. It stays an error in the report.</td></tr>
 <tr><td>Get from the standard</td><td>gives the name and the settings of a layer of the standard, also to a layer that is there already</td><td>gives a name of the standard; here you type the name when it is built from parts</td></tr>
 <tr><td>Add to the standard</td><td colspan="2">adds the name to the standard, so that it is no error any more</td></tr>
 <tr><td>Edit (pencil)</td><td>changes the name, color, linetype, lineweight and more</td><td>&ndash;</td></tr>
+<tr><td>Adjust (sliders)</td><td>only for a layer with wrong settings: gives it the settings that the standard wants</td><td>&ndash;</td></tr>
+<tr><td><b>x</b></td><td colspan="2">takes the new name back: the old one stays</td></tr>
 <tr><td>Ignore</td><td colspan="2">keeps the name and does not check it any more. Click it again to check it again. The names are on the tab <b>Standards</b> under <a href="#options">Options</a>.</td></tr>
 </table>
 <ul>
 <li>What you add to the standard or ignore is saved at once, also when you close the table with <b>Cancel</b>.</li>
-<li>A layer that you choose in the list must be in the drawings or in the standard. A layer of the standard gets the settings of the standard too.</li>
-<li>A name that another block of one of these drawings has already cannot be given. <b>Check</b> says which drawing has it. It is the same for the attributes of one block.</li>
+<li>The <b>value</b> of an attribute has a box: choose a value of the standard in its list, or type one.</li>
+<li>A layer whose color, linetype or lineweight is wrong opens in the same table. Click the sliders to adjust it to the standard, or the pencil to change it yourself.</li>
+<li>A name that another block of one of these drawings has already cannot be given. <b>Status</b> says which drawing has it. It is the same for the attributes of one block.</li>
 <li>Select several layers or attributes in this table with Ctrl or Shift: what you choose in one line goes into all of them. Layers with the same new name become one layer.</li>
 <li>The same name in several drawings is one line. It has several lines when the drawings have different standards, or when another new name waits in some of them.</li>
-<li><b>Apply</b> puts the new names into the preview. Nothing is written yet.</li>
+<li><b>Save</b> puts the changes into the preview. Nothing is written to the drawings yet.</li>
 </ul>
 <p>For one <b>file</b> a smaller window opens. <b>Now:</b> shows the name as it is. <b>Example</b> shows the parts of a right name and what each part can be. Type the new name below it: the example is green when the name is right and red when it is not. The report shows where it goes wrong.</p>
+<p>Every file needs a name of its own. A name that another drawing of the list has or gets, in any folder, cannot be used, and neither can one that a file in the same folder has.</p>
+<p>The icons beside <b>Rule</b> add, edit, rename and delete the rules for file names. The rules belong to the standard: a change counts for all drawings with this standard, not only for this file, and it is saved at once.</p>
 <p>You can change a new name until it is applied: click <b>Edit</b> in the line again. The window starts with the name that waits. Choose another one, or go back to the old name: then the change is taken back.</p>
 <h2 id="layers">6. Layers</h2>
 <p>Open the tab <b>Editor</b> and choose <b>Layers</b>.</p>
@@ -283,10 +289,10 @@ footer a{margin:0 4px}
 <p>Click a cell in the column <b>Name</b> and type a name, or open its list. The list has the layers of the selected drawings; what you type searches it. Above the names there are two more choices:</p>
 <ul>
 <li><b>Create new layer...</b> makes a new layer with all its settings. The layer of this row becomes the new one.</li>
-<li><b>Get from standard...</b> shows the layers of the layer name standard with their settings. Search for one, or type the name when it is built from parts, and click <b>Use this layer</b>. The layer gets the name and the settings of the standard.</li>
+<li><b>Get from standard...</b> shows the layers of the layer setting standard with their settings. Search for one, or type the name when it is built from parts, and click <b>Use this layer</b>. The layer gets the name and the settings of the standard.</li>
 </ul>
 <p>When you choose or type the name of a layer that the drawing has already, the two become one: the objects go to that layer, and the old one is deleted. When something else in the drawing still uses the old layer, for example a style, it stays without these objects. The preview says what happens.</p>
-<p>It can be that the chosen layer does not look the same in all drawings. Then you say first what is right: the window <b>Settings of the layer</b> opens. <b>Take all from</b> takes the settings of one drawing or of the layer name standard, or you choose each setting. <b>Use these settings</b> puts them into the preview. Until you have chosen, a bar above the table with the button <b>Choose settings...</b> reminds you, and the changes cannot be applied.</p>
+<p>It can be that the chosen layer does not look the same in all drawings. Then you say first what is right: the window <b>Settings of the layer</b> opens. <b>Take all from</b> takes the settings of one drawing or of the layer setting standard, or you choose each setting. <b>Use these settings</b> puts them into the preview. Until you have chosen, a bar above the table with the button <b>Choose settings...</b> reminds you, and the changes cannot be applied.</p>
 <p>The layers <b>0</b> and <b>Defpoints</b> and layers of external references cannot be renamed.</p>
 <h3 id="layouts">Layouts</h3>
 <p>Choose a drawing, a layout and a viewport (or all viewports). The table shows what the viewport changes on each layer. An empty value means <b>As the layer</b>: the viewport shows the color, linetype or lineweight of the layer itself.</p>
@@ -312,19 +318,19 @@ footer a{margin:0 4px}
 <p>A standard says how the layers of a drawing are named and look, how files, blocks and attributes are named, and which values attributes can have. Make one for each project or client; add, rename, copy and delete them at the left of the tab <b>Standards</b>. Which drawing has which standard is chosen on the tab <b>Report</b>.</p>
 <table>
 <tr><th>Part</th><th>What it does</th></tr>
-<tr><td>Layer name standard</td><td>Which names layers can have, and how these layers look (see <a href="#standard">Layer name standard</a>)</td></tr>
+<tr><td>Layer setting standard</td><td>Which names layers can have, and how these layers look (see <a href="#standard">Layer setting standard</a>)</td></tr>
 <tr><td>File name standard</td><td>How the names of files are built (see <a href="#names">Names</a>)</td></tr>
 <tr><td>Block name standard</td><td>Which names blocks can have (see <a href="#names">Names</a>)</td></tr>
 <tr><td>Attribute name standard</td><td>Which attributes a block must have (see <a href="#attributenames">Attribute name standard</a>)</td></tr>
 <tr><td>Attribute value standard</td><td>Which values attributes can have (see <a href="#attributevalues">Attribute value standard</a>)</td></tr>
-<tr><td>Options</td><td>Show if a layer is used; if layers that are not in the layer name standard are errors; ignore names of blocks and attributes that are not in the standard; show duplicate file names; names that need no check</td></tr>
+<tr><td>Options</td><td>Show if a layer is used; if layers that are not in the layer setting standard are errors; ignore names of blocks and attributes that are not in the standard; show duplicate file names; names that need no check</td></tr>
 </table>
 <p>The <b>Export</b> icon under the list saves one standard or all of them in a JSON file for your colleagues, the <b>Import</b> icon reads such a file. When you have the standard already, you choose whether to replace it or to keep both.</p>
 <h3 id="options">Options</h3>
 <p><b>Show if a layer is used</b>: <b>Editor</b> &gt; <b>Layers</b> gets the column <b>Used</b>, and the report lists layers without objects.</p>
-<p><b>Layers that are not in the layer name standard are errors</b>:</p>
+<p><b>Layers that are not in the layer setting standard are errors</b>:</p>
 <ul>
-<li><b>On</b>: a layer that is not in the layer name standard is an error. The names in the list below, the layers <b>0</b> and <b>Defpoints</b> and layers of external references are never errors. Leave it on when the drawings must contain only layers of the standard. While the layer name standard is empty, this setting does nothing.</li>
+<li><b>On</b>: a layer that is not in the layer setting standard is an error. The names in the list below, the layers <b>0</b> and <b>Defpoints</b> and layers of external references are never errors. Leave it on when the drawings must contain only layers of the standard. While the layer setting standard is empty, this setting does nothing.</li>
 <li><b>Off</b>: other layers are allowed. Only the settings of layers that are in the standard are checked, for example their color.</li>
 </ul>
 <p><b>Ignore block names which are not in the standard</b>:</p>
@@ -350,7 +356,7 @@ footer a{margin:0 4px}
 <li>The cross at the right of a name takes it off the list.</li>
 <li>To take several names off, select them with Ctrl or Shift. Then click the cross of one of them, or press Del.</li>
 </ul>
-<h2 id="standard">9. Layer name standard</h2>
+<h2 id="standard">9. Layer setting standard</h2>
 <p>Each line is a name and what a layer with this name must have: color, linetype, lineweight and more. What is empty is not checked. A line without settings only allows the name. A new line checks everything: a white layer that is on and plots, without a description. Take the tick away from what does not matter.</p>
 <h3>One name, or built from parts</h3>
 <p><b>One name</b> is exactly this layer, for example <code>A-WALL</code>. <b>Built from parts</b> stands for many layers: put the name together from left to right. The <b>+</b> icon adds a part; then choose what it is.</p>
@@ -367,13 +373,13 @@ footer a{margin:0 4px}
 <p><b>From name...</b> makes the parts for you: type a name that is right and click <b>Apply</b>. <b>Try a name</b> shows if a name fits and where it goes wrong, and how many layers of the drawings fit.</p>
 <ul>
 <li>A layer gets the settings of its line. One exact name goes before names that are built; among these the first line that fits counts.</li>
-<li>With <b>Layers that are not in the layer name standard are errors</b> (<a href="#options">Options</a>) every layer whose name fits no line is an error.</li>
+<li>With <b>Layers that are not in the layer setting standard are errors</b> (<a href="#options">Options</a>) every layer whose name fits no line is an error.</li>
 <li><b>Take layers from a drawing...</b> shows the layers of a drawing of the list. Select the ones you want and add them: their color, linetype, lineweight, transparency, plot and description come along.</li>
 <li>The settings get into the drawings with <b>Correct all</b> in the <a href="#report">report</a>, or with the step <b>Set by standard</b> of an <a href="#actions">action</a>.</li>
 </ul>
 <h2 id="names">10. Names of files and blocks, names and values of attributes</h2>
 <h3>Block name standard</h3>
-<p>It works like the <a href="#standard">layer name standard</a>, but without settings. Each line is one name, for example <code>SPK-DOOR</code>, or a name built from parts. Capital and small letters make no difference for <b>One name</b>. While the list is empty, these names are not checked.</p>
+<p>It works like the <a href="#standard">layer setting standard</a>, but without settings. Each line is one name, for example <code>SPK-DOOR</code>, or a name built from parts. Capital and small letters make no difference for <b>One name</b>. While the list is empty, these names are not checked.</p>
 <ul>
 <li><b>New block name...</b> adds a line.</li>
 <li><b>Take block names from a drawing...</b> shows the names of a drawing that is right. Select the ones you want and add them.</li>
@@ -396,7 +402,7 @@ footer a{margin:0 4px}
 <li>A wrong value is an error under <b>Attributes</b> in the report. When only one value is right, <b>Correct all</b> and <b>Correct selected</b> write it.</li>
 </ul>
 <h3>File name standard</h3>
-<p>File names are checked with rules, built from the same parts as in the layer name standard.</p>
+<p>File names are checked with rules, built from the same parts as in the layer setting standard.</p>
 <p>Example for <code>ARC_K01_H1_E00_N100</code>: one of ARC, STR, MEP + "_K" + number from 01 to 20 + "_H" + 1 digit + ...</p>
 <p>There can be several rules. A file name is right when it fits one of them. Capital and small letters are different here: <code>arc</code> does not fit <code>ARC</code>. For a wrong name the report says where it goes wrong: <i>Expected 2 digits after "ARC_K"; found "1_H1".</i></p>
 <p>A new file name is a change like every other: click <b>Edit</b> in the report, look at the preview, apply. Only closed drawings can be renamed. Drawings that use the file as an external reference have to be pointed to the new name.</p>
@@ -451,7 +457,7 @@ footer a{margin:0 4px}
 <tr><td>Old, New (value)</td><td><code>Rev *</code>, <code>Revision *</code></td><td>Rev A becomes Revision A, Rev B becomes Revision B</td></tr>
 </table>
 <h3 id="actionlayers">Layers in an action</h3>
-<p>The new layer is a layer of the <a href="#standard">layer name standard</a> of the drawing, or one that you make in the step. The list in <b>New</b> has the exact names of the standards of the selected drawings. For a name that is built from parts click <b>Get from standard...</b> above the list, or type it.</p>
+<p>The new layer is a layer of the <a href="#standard">layer setting standard</a> of the drawing, or one that you make in the step. The list in <b>New</b> has the exact names of the standards of the selected drawings. For a name that is built from parts click <b>Get from standard...</b> above the list, or type it.</p>
 <p><b>Create new layer...</b> above the list makes a layer that is not in the standard: give it a name and its settings. The step keeps them, and the tip of the cell shows them. Click it again to change them.</p>
 <p>A name that you only type, and that the standard of a drawing does not have, is never made into a layer: the objects stay where they are, and the last column names the missing layer. This is also so for every name that comes out of a <code>*</code>. When the column says <i>2 drawings have no standard</i>, choose a standard for these drawings on the tab <b>Report</b>.</p>
 <ul>
